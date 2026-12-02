@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen and bathroom makeover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-museum{--ink:#efe7d3;--muted:#9fb0a2;--plot:#14221e;--band:#182a25;--grid:#1f3330;--grid-major:#35504a;--axis-bg:#14221e;--axis-tick:#2f4741;--axis-rule:#c9a75c;--axis-ink:#c9a75c;--axis-muted:#9fb0a2;
+  --lanehead:#1a2c27;--lane-ink:#c9a75c;--rowline:#1b2d28;--risk:#e07a5f;--prog:#efe7d3;--dep:#7d948a;--today:#c9a75c;--on-today:#14221e;--on-bar:#14221e;--rail:#1d302b;--stem:#5d756d;
+  --c0:#c9a75c;--c1:#6fb3a0;--c2:#d39280;--c3:#e6dcc1;--c4:#8ea9cc;--c5:#d9a441;--c6:#a3b886;--c7:#b98bab;
+  --chart-font:"Jost","Futura","Avenir Next",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;
+  background:#14221e;color:#efe7d3;font-family:"Cormorant Garamond","Garamond","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;
+  padding:calc(var(--k)*11mm) calc(var(--k)*13mm) calc(var(--k)*8mm);box-shadow:inset 0 0 0 calc(var(--k)*4mm) #14221e,inset 0 0 0 calc(var(--k)*4.3mm) #3d5750}
+.theme-museum .sheet-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(var(--k)*4.5mm)}
+.theme-museum .hd-mark{order:2;width:calc(var(--k)*70mm);height:calc(var(--k)*2.6mm);margin:.5em 0 .35em;background:linear-gradient(#c9a75c,#c9a75c) center/100% .25mm no-repeat}
+.theme-museum .hd-mark::after{content:"";display:block;width:calc(var(--k)*2.4mm);height:calc(var(--k)*2.4mm);margin:auto;background:#14221e;border:.3mm solid #c9a75c;transform:rotate(45deg)}
+.theme-museum .hd-text{order:1}
+.theme-museum .hd-title{font-size:2.9em;font-weight:500;font-style:italic;line-height:1;letter-spacing:.005em}
+.theme-museum .hd-sub{font-family:"Jost",Arial,sans-serif;font-size:.74em;letter-spacing:.32em;text-transform:uppercase;color:#9fb0a2;margin-top:.75em}
+.theme-museum .hd-meta{order:3;font-family:"Jost",Arial,sans-serif;font-size:.76em;letter-spacing:.38em;text-transform:uppercase;color:#c9a75c}
+.theme-museum .sheet-foot{margin-top:calc(var(--k)*2.5mm);font-family:"Jost",Arial,sans-serif;font-size:.7em;letter-spacing:.08em;color:#9fb0a2;justify-content:center;text-align:center}
+.theme-museum .ft-note{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3em;letter-spacing:0}
+.theme-museum .chart .t-axis-major{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:600}
+.theme-museum .chart .t-axis-minor{letter-spacing:.12em;font-size:10.5px}
+.theme-museum .chart .t-lane-label{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:15px}
+.theme-museum .chart .t-above{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:600}
+.theme-museum .chart .t-flag-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600}
+.theme-museum .chart .t-flag-sub,.theme-museum .chart .t-above-sub{letter-spacing:.06em}
+.theme-museum .chart .t-ms{stroke:#14221e}
+.theme-museum .ev{grid-template-columns:4.2em 1fr;gap:0 1.5em;padding-bottom:1.2em}
+.theme-museum .ev::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:4.95em;width:.25mm;background:#4d6a61}
+.theme-museum .ev::after{content:"";position:absolute;top:.62em;inset-inline-start:calc(4.95em - .27em);width:.55em;height:.55em;background:var(--ev,#c9a75c);transform:rotate(45deg);outline:.25em solid #14221e}
+.theme-museum .ev-year{font-size:2.2em;font-weight:400;line-height:.9;color:#c9a75c;font-variant-numeric:oldstyle-nums}
+.theme-museum .ev-year span{display:block}
+.theme-museum .ev-same .ev-year span{opacity:.3}
+.theme-museum .ev-lane{font-family:"Jost",Arial,sans-serif;font-size:.62em;letter-spacing:.24em;text-transform:uppercase;color:#9fb0a2;margin-bottom:.15em}
+.theme-museum .ev-title{font-size:1.32em;font-weight:600;line-height:1.08}
+.theme-museum .ev-when{font-family:"Jost",Arial,sans-serif;font-size:.68em;letter-spacing:.06em;color:#c9a75c;margin-top:.3em}
+.theme-museum .ev-notes{font-size:1em;line-height:1.32;margin-top:.3em;color:#d9d1bd}
+.theme-museum .board{gap:calc(var(--k)*7mm)}
+.theme-museum .col-head{flex-direction:column;align-items:center;gap:.1em;padding-bottom:.8em;margin-bottom:.4em;border-bottom:.25mm solid #c9a75c;font-weight:500;font-style:italic;font-size:1.8em;line-height:1}
+.theme-museum .col-n{font-family:"Jost",Arial,sans-serif;font-style:normal;font-size:.36em;letter-spacing:.3em;color:#c9a75c}
+.theme-museum .col-count{margin:0;font-family:"Jost",Arial,sans-serif;font-style:normal;font-size:.34em;letter-spacing:.2em;color:#9fb0a2}
+.theme-museum .cards{gap:.9em}
+.theme-museum .bc{padding:.2em 0 .8em;border-bottom:.25mm solid #2f4741}
+.theme-museum .bc-chips{font-family:"Jost",Arial,sans-serif;font-size:.6em;letter-spacing:.22em;text-transform:uppercase;color:#9fb0a2;gap:.3em 1em}
+.theme-museum .bc-lane{color:var(--ev,#c9a75c)}
+.theme-museum .bc-title{font-size:1.3em;font-weight:600;line-height:1.08;margin-top:.15em}
+.theme-museum .bc-when{font-family:"Jost",Arial,sans-serif;font-size:.68em;letter-spacing:.06em;color:#c9a75c;margin-top:.3em}
+.theme-museum .bc-prog{background:#24382f;margin-top:.5em;height:.2em}
+.theme-museum .bc-prog span{background:#c9a75c}
+.theme-museum .bc-notes{font-size:1em;line-height:1.3;margin-top:.3em;color:#d9d1bd}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-museum layout-gantt" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">Kitchen and bathroom makeover</h1><p class="hd-sub" dir="auto">14 Linden Row · spring 2027</p></div><p class="hd-meta" dir="auto">Mar – May 2027</p></header>
+<div class="sheet-body"><svg class="chart chart-gantt" viewBox="0 0 1200 671.9" data-vbw="1200" data-vbh="671.9" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Kitchen and bathroom makeover: Gantt chart, 12 items" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tl1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8.1" markerHeight="8.1" orient="auto"><path d="M0 1L10 5L0 9z" class="t-arrowhead"/></marker><pattern id="tl1-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="7" class="t-hatch"/></pattern></defs><rect x="0" y="49.4" width="1200" height="590" class="t-plot"/><rect x="0" y="198" width="1200" height="99.5" class="t-band"/><line x1="0" y1="198" x2="1200" y2="198" class="t-lanesep"/><line x1="0" y1="297.6" x2="1200" y2="297.6" class="t-lanesep"/><rect x="0" y="443.9" width="1200" height="193.2" class="t-band"/><line x1="0" y1="443.9" x2="1200" y2="443.9" class="t-lanesep"/><line x1="211.5" y1="49.4" x2="211.5" y2="639.4" class="t-grid"/><line x1="300" y1="49.4" x2="300" y2="639.4" class="t-grid"/><line x1="388.4" y1="49.4" x2="388.4" y2="639.4" class="t-grid"/><line x1="476.9" y1="49.4" x2="476.9" y2="639.4" class="t-grid"/><line x1="565.3" y1="49.4" x2="565.3" y2="639.4" class="t-grid"/><line x1="653.8" y1="49.4" x2="653.8" y2="639.4" class="t-grid"/><line x1="742.2" y1="49.4" x2="742.2" y2="639.4" class="t-grid"/><line x1="830.6" y1="49.4" x2="830.6" y2="639.4" class="t-grid"/><line x1="919.1" y1="49.4" x2="919.1" y2="639.4" class="t-grid"/><line x1="1007.5" y1="49.4" x2="1007.5" y2="639.4" class="t-grid"/><line x1="1096" y1="49.4" x2="1096" y2="639.4" class="t-grid"/><line x1="514.8" y1="49.4" x2="514.8" y2="639.4" class="t-grid-major"/><line x1="893.8" y1="49.4" x2="893.8" y2="639.4" class="t-grid-major"/><rect x="0" y="0" width="1200" height="49.4" class="t-axis"/><line x1="514.8" y1="0" x2="514.8" y2="24.7" class="t-axis-tick"/><line x1="893.8" y1="0" x2="893.8" y2="24.7" class="t-axis-tick"/><text x="129.6" y="17" class="t-axis-major">Mar 2027</text><text x="521.3" y="17" class="t-axis-major">Apr 2027</text><text x="900.3" y="17" class="t-axis-major">May 2027</text><line x1="211.5" y1="24.7" x2="211.5" y2="49.4" class="t-axis-tick"/><line x1="300" y1="24.7" x2="300" y2="49.4" class="t-axis-tick"/><line x1="388.4" y1="24.7" x2="388.4" y2="49.4" class="t-axis-tick"/><line x1="476.9" y1="24.7" x2="476.9" y2="49.4" class="t-axis-tick"/><line x1="565.3" y1="24.7" x2="565.3" y2="49.4" class="t-axis-tick"/><line x1="653.8" y1="24.7" x2="653.8" y2="49.4" class="t-axis-tick"/><line x1="742.2" y1="24.7" x2="742.2" y2="49.4" class="t-axis-tick"/><line x1="830.6" y1="24.7" x2="830.6" y2="49.4" class="t-axis-tick"/><line x1="919.1" y1="24.7" x2="919.1" y2="49.4" class="t-axis-tick"/><line x1="1007.5" y1="24.7" x2="1007.5" y2="49.4" class="t-axis-tick"/><line x1="1096" y1="24.7" x2="1096" y2="49.4" class="t-axis-tick"/><text x="167.3" y="41.2" class="t-axis-minor" text-anchor="middle">W09</text><text x="255.8" y="41.2" class="t-axis-minor" text-anchor="middle">W10</text><text x="344.2" y="41.2" class="t-axis-minor" text-anchor="middle">W11</text><text x="432.6" y="41.2" class="t-axis-minor" text-anchor="middle">W12</text><text x="521.1" y="41.2" class="t-axis-minor" text-anchor="middle">W13</text><text x="609.5" y="41.2" class="t-axis-minor" text-anchor="middle">W14</text><text x="698" y="41.2" class="t-axis-minor" text-anchor="middle">W15</text><text x="786.4" y="41.2" class="t-axis-minor" text-anchor="middle">W16</text><text x="874.9" y="41.2" class="t-axis-minor" text-anchor="middle">W17</text><text x="963.3" y="41.2" class="t-axis-minor" text-anchor="middle">W18</text><text x="1051.7" y="41.2" class="t-axis-minor" text-anchor="middle">W19</text><text x="1140.2" y="41.2" class="t-axis-minor" text-anchor="middle">W20</text><line x1="0" y1="49.4" x2="1200" y2="49.4" class="t-axis-rule"/><rect x="6.5" y="58.5" width="3.6" height="132.7" class="t-lanebar k0"/><text x="15.6" y="121.7" class="t-lane-label">Plans and</text><text x="15.6" y="137.3" class="t-lane-label">permits</text><rect x="6.5" y="204.9" width="3.6" height="85.9" class="t-lanebar k1"/><text x="15.6" y="252.5" class="t-lane-label">Strip out</text><rect x="6.5" y="304.4" width="3.6" height="132.7" class="t-lanebar k2"/><text x="15.6" y="375.4" class="t-lane-label">Build</text><rect x="6.5" y="450.7" width="3.6" height="179.5" class="t-lanebar k3"/><text x="15.6" y="545.2" class="t-lane-label">Finishes</text><line x1="114" y1="49.4" x2="114" y2="639.4" class="t-colrule"/><g class="t-deps"><path d="M242.2 92.1 L242.2 96.8 Q242.2 101.4 237.5 101.4 L212.4 101.4 Q202.4 101.4 202.4 111.4 L202.4 129.7 Q202.4 134.2 207 134.2 L211.5 134.2" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M242.2 92.1 L242.2 96.8 Q242.2 101.4 237.5 101.4 L209.3 101.4 Q199.3 101.4 199.3 111.4 L199.3 138.3 Q199.3 148.3 209.3 148.3 L239.9 148.3 Q249.9 148.3 249.9 158.3 L249.9 176.5 Q249.9 181.1 254.5 181.1 L259 181.1" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M355.9 138.9 L355.9 143.6 Q355.9 148.3 351.2 148.3 L256.8 148.3 Q246.8 148.3 246.8 158.3 L246.8 191 Q246.8 201 256.8 201 L369.3 201 Q379.3 201 379.3 211 L379.3 229.2 Q379.3 233.7 383.9 233.7 L388.4 233.7" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M444.3 238.4 L444.3 270.6 Q444.3 280.6 454.3 280.6 L476.9 280.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M444.3 238.4 L444.3 323.3 Q444.3 333.3 454.3 333.3 L476.9 333.3" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M444.3 238.4 L444.3 370.1 Q444.3 380.1 454.3 380.1 L565.3 380.1" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M621.2 337.9 L621.2 342.6 Q621.2 347.3 616.5 347.3 L563.1 347.3 Q553.1 347.3 553.1 357.3 L553.1 384.1 Q553.1 394.1 563.1 394.1 L672.6 394.1 Q682.6 394.1 682.6 404.1 L682.6 422.4 Q682.6 426.9 687.1 426.9 L691.7 426.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M684.4 384.8 L684.4 393.2 Q684.4 394.1 683.5 394.1 L683.5 394.1 Q682.6 394.1 682.6 395.1 L682.6 422.4 Q682.6 426.9 687.1 426.9 L691.7 426.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M848.6 431.6 L848.6 440.1 Q848.6 441 847.7 441 L847.7 441 Q846.8 441 846.8 441.9 L846.8 475.1 Q846.8 479.6 851.4 479.6 L855.9 479.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M268.4 190.4 L268.4 469.6 Q268.4 479.6 278.4 479.6 L855.9 479.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M848.6 431.6 L848.6 438.5 Q848.6 441 846.2 441 L846.2 441 Q843.7 441 843.7 443.4 L843.7 492.1 Q843.7 493.7 845.3 493.7 L845.3 493.7 Q846.8 493.7 846.8 495.2 L846.8 521.9 Q846.8 526.5 851.4 526.5 L855.9 526.5" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M975 484.3 L975 489 Q975 493.7 979.7 493.7 L1066 493.7 Q1076 493.7 1076 503.7 L1076 530.5 Q1076 540.5 1066 540.5 L1008.4 540.5 Q998.4 540.5 998.4 550.5 L998.4 568.7 Q998.4 573.3 1003 573.3 L1007.5 573.3" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M1113.9 578 L1113.9 610.1 Q1113.9 620.1 1123.9 620.1 L1143.5 620.1" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M1038.1 531.1 L1038.1 535.8 Q1038.1 540.5 1033.5 540.5 L1005.3 540.5 Q995.3 540.5 995.3 550.5 L995.3 577.3 Q995.3 587.3 1005.3 587.3 L1124.4 587.3 Q1134.4 587.3 1134.4 597.3 L1134.4 615.6 Q1134.4 620.1 1138.9 620.1 L1143.5 620.1" class="t-dep" marker-end="url(#tl1-arr)"/></g><rect x="123.1" y="82.7" width="126.3" height="9.4" class="t-bar k0 st-done"/><text x="125.1" y="75.6" class="t-above">Final drawings</text><text x="219" y="75.6" class="t-above-sub">Mar 1 – 10, 2027 · Studio Ferro</text><rect x="211.5" y="129.5" width="151.6" height="9.4" class="t-bar k0 st-done"/><text x="211.5" y="122.4" class="t-above">Building notice</text><text x="302.7" y="122.4" class="t-above-sub">Mar 8 – 19, 2027</text><path d="M268.4 171.7 L277.8 181.1 L268.4 190.4 L259 181.1 Z" class="t-ms k0 st-done"/><text x="283.6" y="185.2" class="t-out">Order kitchen units · Mar 12, 2027</text><rect x="388.4" y="229.1" width="63.2" height="9.4" class="t-bar k1 st-active"/><rect x="388.4" y="229.1" width="37.9" height="9.4" class="t-prog"/><text x="388.4" y="221.9" class="t-above">Kitchen strip out</text><text x="489.9" y="221.9" class="t-above-sub">Mar 22 – 26, 2027 · Marta</text><rect x="476.9" y="275.9" width="63.2" height="9.4" class="t-bar k1 st-planned"/><text x="476.9" y="268.7" class="t-above">Bathroom strip out</text><text x="591.5" y="268.7" class="t-above-sub">Mar 29 – Apr 2, 2027 · Marta</text><rect x="476.9" y="328.6" width="151.6" height="9.4" class="t-bar k2 st-planned"/><text x="476.9" y="321.4" class="t-above">First fix plumbing</text><text x="585.8" y="321.4" class="t-above-sub">Mar 29 – Apr 9, 2027 · Priya</text><rect x="565.3" y="375.4" width="126.3" height="9.4" class="t-bar k2 st-planned"/><text x="565.3" y="368.3" class="t-above">First fix electrics</text><text x="674.3" y="368.3" class="t-above-sub">Apr 5 – 14, 2027 · Kofi</text><rect x="691.7" y="422.3" width="164.2" height="9.4" class="t-bar k2 st-planned"/><text x="691.7" y="415.1" class="t-above">Plaster and dry</text><text x="788.6" y="415.1" class="t-above-sub">Apr 15 – 27, 2027</text><rect x="855.9" y="474.9" width="126.3" height="9.4" class="t-bar k3 st-planned"/><text x="855.9" y="467.8" class="t-above">Fit kitchen</text><text x="923.5" y="467.8" class="t-above-sub">Apr 28 – May 7, 2027 · Marta</text><rect x="855.9" y="521.8" width="189.5" height="9.4" class="t-bar k3 st-at-risk"/><text x="855.9" y="514.6" class="t-above">Bathroom tiling</text><text x="950.7" y="514.6" class="t-above-sub">Apr 28 – May 12, 2027</text><rect x="1007.5" y="568.6" width="113.7" height="9.4" class="t-bar k3 st-planned"/><text x="1007.5" y="561.5" class="t-above">Paint</text><text x="1044" y="561.5" class="t-above-sub">May 10 – 18, 2027</text><path d="M1152.8 610.8 L1162.2 620.1 L1152.8 629.5 L1143.5 620.1 Z" class="t-ms k3"/><text x="1137.6" y="615.8" class="t-out" text-anchor="end">Party in the new kitchen · May 21, 2027</text><line x1="420" y1="49.4" x2="420" y2="639.4" class="t-today"/><rect x="348.8" y="645.9" width="142.5" height="21.5" class="t-today-tag" rx="2"/><text x="420" y="660.7" class="t-today-label" text-anchor="middle">Today · Mar 24, 2027</text></svg></div>
+<footer class="sheet-foot"><ul class="legend"><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-done"/></svg>Done</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-active"/></svg>In progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-planned"/></svg>Planned</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-at-risk"/></svg>At risk</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0"/><rect x="1" y="8" width="14" height="2" class="t-prog"/></svg>Progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 0.5L17.5 6L12 11.5L6.5 6Z" class="t-ms k0"/></svg>Milestone</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 3H10Q12 3 12 5V9H20" class="t-dep"/><path d="M19 6L23 9L19 12Z" class="t-arrowhead"/></svg>Depends on</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><line x1="12" y1="0" x2="12" y2="12" class="t-today"/></svg>Today</li></ul><p class="ft-note" dir="auto">Fictional example. Ring Marta on 07700 900123 before any change.</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

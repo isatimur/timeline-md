@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "Northgate Design Summit 2027",
+  "subtitle": "Two days, one hall, a lot of chairs to book",
+  "layout": "board",
+  "theme": "startup",
+  "paper": "a4",
+  "today": "2027-02-15",
+  "lanes": [
+    { "id": "programme", "label": "Programme" },
+    { "id": "venue", "label": "Venue" },
+    { "id": "partners", "label": "Partners" },
+    { "id": "comms", "label": "Comms" }
+  ],
+  "items": [
+    { "title": "Book the hall", "lane": "venue", "start": "2026-11-02", "end": "2026-11-20", "status": "done" },
+    { "title": "Call for talks", "lane": "programme", "start": "2027-01-11", "end": "2027-02-26", "status": "active", "progress": 60, "owner": "Rosa Lindqvist" },
+    { "title": "Partner pack", "lane": "partners", "start": "2027-01-25", "end": "2027-02-19", "status": "active", "progress": 80, "owner": "Dev Malhotra" },
+    { "title": "Ticket page live", "lane": "comms", "date": "2027-02-22", "status": "at-risk", "owner": "Yuki Sato", "notes": "Waiting on the payment provider." },
+    { "title": "Catering quotes", "lane": "venue", "start": "2027-02-08", "end": "2027-03-05", "status": "active", "owner": "Ben Adeyemi" },
+    { "title": "Pick the talks", "lane": "programme", "start": "2027-03-01", "end": "2027-03-19", "status": "planned", "owner": "Rosa Lindqvist" },
+    { "title": "Partner calls", "lane": "partners", "start": "2027-03-01", "end": "2027-04-09", "status": "planned", "owner": "Dev Malhotra" },
+    { "title": "Speaker travel", "lane": "programme", "start": "2027-04-05", "end": "2027-05-14", "status": "planned" },
+    { "title": "Accessibility walk-through", "lane": "venue", "date": "2027-04-21", "status": "planned", "notes": "Step-free routes, quiet room, captions." },
+    { "title": "Schedule announced", "lane": "comms", "date": "2027-04-12", "status": "planned" },
+    { "title": "Volunteer crew", "lane": "venue", "start": "2027-06-01", "end": "2027-08-27", "status": "planned" },
+    { "title": "Badges and signage", "lane": "comms", "start": "2027-08-02", "end": "2027-09-03", "status": "planned" },
+    { "title": "Summit days", "lane": "programme", "start": "2027-09-16", "end": "2027-09-17", "horizon": "later" }
+  ],
+  "footer": "Fictional event. Questions: hello@example.com"
+}

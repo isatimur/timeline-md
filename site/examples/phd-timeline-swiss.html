@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhD plan: sand on the move</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-swiss{--ink:#121212;--muted:#5c5c5c;--plot:#fff;--band:#f5f5f5;--grid:#ececec;--grid-major:#c9c9c9;--axis-bg:#fff;--axis-tick:#d4d4d4;--axis-rule:#121212;--axis-ink:#121212;--axis-muted:#5c5c5c;
+  --lanehead:#f1f1f1;--lane-ink:#121212;--rowline:#f0f0f0;--risk:#e2231a;--prog:rgba(255,255,255,.6);--dep:#121212;--today:#e2231a;--on-today:#fff;--on-bar:#fff;--rail:#efefef;--stem:#121212;--spine:#121212;
+  --c0:#161616;--c1:#e2231a;--c2:#8a8a8a;--c3:#0b57d0;--c4:#454545;--c5:#ef8a1c;--c6:#b9b9b9;--c7:#7a1c14;
+  --chart-font:"Archivo","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;
+  background:#fff;color:#121212;font-family:var(--chart-font);padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*8mm)}
+.theme-swiss .sheet-head{display:grid;grid-template-columns:auto 1fr auto;gap:0 calc(var(--k)*5mm);align-items:end;padding-bottom:calc(var(--k)*3.6mm);border-bottom:calc(var(--k)*1.1mm) solid #121212;margin-bottom:calc(var(--k)*3.5mm)}
+.theme-swiss .hd-mark{width:calc(var(--k)*8.5mm);height:calc(var(--k)*8.5mm);background:#e2231a;align-self:start}
+.theme-swiss .hd-title{font-size:2.5em;font-weight:800;font-stretch:78%;line-height:.95;letter-spacing:-.012em}
+.theme-swiss .hd-sub{font-size:1.02em;margin-top:.4em;color:#5c5c5c;max-width:60em}
+.theme-swiss .hd-meta{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.84em;font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:end;white-space:nowrap}
+.theme-swiss .sheet-foot{margin-top:calc(var(--k)*2.6mm);padding-top:calc(var(--k)*2mm);border-top:.3mm solid #121212;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74em;color:#121212}
+.theme-swiss .ft-note{color:#5c5c5c}
+.theme-swiss .chart .t-axis-major{font-weight:800;letter-spacing:.01em}
+.theme-swiss .chart .t-axis-minor,.theme-swiss .chart .t-today-label,.theme-swiss .chart .t-side{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.theme-swiss .chart .t-lane-label{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}
+.theme-swiss .ev{grid-template-columns:4.4em 1fr}
+.theme-swiss .ev::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:4.95em;width:.3mm;background:#121212}
+.theme-swiss .ev-year{font-weight:800;font-stretch:75%;font-size:1.9em;line-height:.95;color:#e2231a;grid-column:1;text-align:end;padding-top:.02em}
+.theme-swiss .ev-year span{display:block}
+.theme-swiss .ev-body{padding-inline-start:.9em}
+.theme-swiss .ev-lane{font-family:"IBM Plex Mono",monospace;font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:#5c5c5c}
+.theme-swiss .ev-title{font-size:1.12em;font-weight:700;line-height:1.15}
+.theme-swiss .ev-when{font-family:"IBM Plex Mono",monospace;font-size:.74em;color:#5c5c5c;margin-top:.2em}
+.theme-swiss .ev-notes{font-size:.86em;line-height:1.38;margin-top:.35em}
+.theme-swiss .ev-ms .ev-title::before{content:"";display:inline-block;width:.55em;height:.55em;background:#e2231a;transform:rotate(45deg);margin-inline-end:.45em;vertical-align:.08em}
+.theme-swiss .board{gap:calc(var(--k)*6mm)}
+.theme-swiss .col-head{border-top:calc(var(--k)*1.1mm) solid #121212;padding:.5em 0 .7em;font-size:1.25em;font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.02em}
+.theme-swiss .col-n{font-family:"IBM Plex Mono",monospace;font-size:.62em;color:#e2231a;font-weight:600}
+.theme-swiss .col-count{font-family:"IBM Plex Mono",monospace;font-size:.62em;font-weight:500;color:#5c5c5c}
+.theme-swiss .cards{gap:0}
+.theme-swiss .bc{border-top:.3mm solid #121212;padding:.55em 0 .7em .9em;border-inline-start:.9mm solid var(--ev,var(--cc))}
+.theme-swiss .bc.k0{--cc:#161616}.theme-swiss .bc.k1{--cc:#e2231a}.theme-swiss .bc.k2{--cc:#8a8a8a}.theme-swiss .bc.k3{--cc:#0b57d0}.theme-swiss .bc.k4{--cc:#454545}.theme-swiss .bc.k5{--cc:#ef8a1c}.theme-swiss .bc.k6{--cc:#b9b9b9}.theme-swiss .bc.k7{--cc:#7a1c14}
+.theme-swiss .bc-chips{font-family:"IBM Plex Mono",monospace;font-size:.66em;text-transform:uppercase;letter-spacing:.06em;color:#5c5c5c;margin-bottom:.3em}
+.theme-swiss .bc-status.st-at-risk,.theme-swiss .bc-status.st-blocked{color:#e2231a;font-weight:600}
+.theme-swiss .bc-title{font-size:1.05em;font-weight:700;line-height:1.18}
+.theme-swiss .bc-when{font-family:"IBM Plex Mono",monospace;font-size:.72em;color:#5c5c5c;margin-top:.25em}
+.theme-swiss .bc-prog{background:#e8e8e8;margin-top:.45em;border-radius:0;height:.28em}
+.theme-swiss .bc-prog span{background:#121212}
+.theme-swiss .bc-notes{font-size:.84em;line-height:1.35;margin-top:.35em}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-swiss layout-strip" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">PhD plan: sand on the move</h1><p class="hd-sub" dir="auto">How storms reshape a shingle coast · four years, two field seasons</p></div><p class="hd-meta" dir="auto">Oct 2025 – Sep 2029</p></header>
+<div class="sheet-body"><svg class="chart chart-strip" viewBox="0 0 840 376.4" data-vbw="840" data-vbh="376.4" preserveAspectRatio="xMidYMid meet" role="img" aria-label="PhD plan: sand on the move: milestone strip, 6 milestones" xmlns="http://www.w3.org/2000/svg"><rect x="16.8" y="185.8" width="806.4" height="50.4" class="t-axis"/><line x1="67.6" y1="185.8" x2="67.6" y2="211" class="t-axis-tick"/><line x1="269" y1="185.8" x2="269" y2="211" class="t-axis-tick"/><line x1="470.5" y1="185.8" x2="470.5" y2="211" class="t-axis-tick"/><line x1="672.5" y1="185.8" x2="672.5" y2="211" class="t-axis-tick"/><text x="23.5" y="203.1" class="t-axis-major">’25</text><text x="74.2" y="203.1" class="t-axis-major">2026</text><text x="275.7" y="203.1" class="t-axis-major">2027</text><text x="477.2" y="203.1" class="t-axis-major">2028</text><text x="679.2" y="203.1" class="t-axis-major">2029</text><line x1="67.6" y1="211" x2="67.6" y2="236.2" class="t-axis-tick"/><line x1="117.3" y1="211" x2="117.3" y2="236.2" class="t-axis-tick"/><line x1="167.5" y1="211" x2="167.5" y2="236.2" class="t-axis-tick"/><line x1="218.3" y1="211" x2="218.3" y2="236.2" class="t-axis-tick"/><line x1="269" y1="211" x2="269" y2="236.2" class="t-axis-tick"/><line x1="318.7" y1="211" x2="318.7" y2="236.2" class="t-axis-tick"/><line x1="368.9" y1="211" x2="368.9" y2="236.2" class="t-axis-tick"/><line x1="419.7" y1="211" x2="419.7" y2="236.2" class="t-axis-tick"/><line x1="470.5" y1="211" x2="470.5" y2="236.2" class="t-axis-tick"/><line x1="520.7" y1="211" x2="520.7" y2="236.2" class="t-axis-tick"/><line x1="571" y1="211" x2="571" y2="236.2" class="t-axis-tick"/><line x1="621.7" y1="211" x2="621.7" y2="236.2" class="t-axis-tick"/><line x1="672.5" y1="211" x2="672.5" y2="236.2" class="t-axis-tick"/><line x1="722.2" y1="211" x2="722.2" y2="236.2" class="t-axis-tick"/><line x1="772.4" y1="211" x2="772.4" y2="236.2" class="t-axis-tick"/><text x="42.2" y="227.7" class="t-axis-minor" text-anchor="middle">Q4</text><text x="92.4" y="227.7" class="t-axis-minor" text-anchor="middle">Q1</text><text x="142.4" y="227.7" class="t-axis-minor" text-anchor="middle">Q2</text><text x="192.9" y="227.7" class="t-axis-minor" text-anchor="middle">Q3</text><text x="243.7" y="227.7" class="t-axis-minor" text-anchor="middle">Q4</text><text x="293.9" y="227.7" class="t-axis-minor" text-anchor="middle">Q1</text><text x="343.8" y="227.7" class="t-axis-minor" text-anchor="middle">Q2</text><text x="394.3" y="227.7" class="t-axis-minor" text-anchor="middle">Q3</text><text x="445.1" y="227.7" class="t-axis-minor" text-anchor="middle">Q4</text><text x="495.6" y="227.7" class="t-axis-minor" text-anchor="middle">Q1</text><text x="545.8" y="227.7" class="t-axis-minor" text-anchor="middle">Q2</text><text x="596.3" y="227.7" class="t-axis-minor" text-anchor="middle">Q3</text><text x="647.1" y="227.7" class="t-axis-minor" text-anchor="middle">Q4</text><text x="697.4" y="227.7" class="t-axis-minor" text-anchor="middle">Q1</text><text x="747.3" y="227.7" class="t-axis-minor" text-anchor="middle">Q2</text><text x="797.8" y="227.7" class="t-axis-minor" text-anchor="middle">Q3</text><rect x="16.8" y="119.3" width="806.4" height="63" class="t-rail"/><rect x="16.8" y="119.3" width="150.7" height="29.4" class="t-phase k0 st-done"/><text x="23.1" y="138.1" class="t-in">Literature review</text><rect x="133.8" y="152.9" width="84.4" height="29.4" class="t-phase k1 st-done"/><text x="140.1" y="171.7" class="t-in">Field sea…</text><rect x="201.7" y="119.3" width="167.2" height="29.4" class="t-phase k0 st-active"/><text x="208" y="138.1" class="t-in">Lab analysis</text><rect x="352.4" y="152.9" width="67.3" height="29.4" class="t-phase k1 st-planned"/><text x="358.7" y="171.7" class="t-in light">Field s…</text><rect x="368.9" y="119.3" width="202" height="29.4" class="t-phase k0 st-planned"/><text x="375.2" y="138.1" class="t-in light">Numerical modelling</text><rect x="554.4" y="152.9" width="201.5" height="29.4" class="t-phase k2 st-planned"/><text x="560.7" y="171.7" class="t-in light">Writing up</text><line x1="175.5" y1="70.8" x2="175.5" y2="119.3" class="t-stem"/><line x1="172.3" y1="72.2" x2="172.3" y2="103.9" class="t-flagbar k0"/><path d="M175.5 110.6 L184.2 119.3 L175.5 127.9 L166.8 119.3 Z" class="t-ms k0 st-done"/><text x="177.2" y="84.8" class="t-flag-title">Confirmation review</text><text x="177.2" y="100.4" class="t-flag-sub">Jul 15, 2026</text><line x1="453.1" y1="182.3" x2="453.1" y2="281.1" class="t-stem"/><line x1="449.9" y1="248.8" x2="449.9" y2="281.1" class="t-flagbar k2"/><path d="M453.1 173.6 L461.8 182.3 L453.1 190.9 L444.4 182.3 Z" class="t-ms k2"/><text x="454.8" y="262.8" class="t-flag-title">First paper submitted</text><text x="454.8" y="278.3" class="t-flag-sub">Nov 30, 2027</text><line x1="531.5" y1="70.8" x2="531.5" y2="119.3" class="t-stem"/><line x1="528.3" y1="72.2" x2="528.3" y2="103.9" class="t-flagbar k2"/><path d="M531.5 110.6 L540.2 119.3 L531.5 127.9 L522.8 119.3 Z" class="t-ms k2"/><text x="533.2" y="84.8" class="t-flag-title">Conference talk</text><text x="533.2" y="100.4" class="t-flag-sub">Apr 20, 2028</text><line x1="621.5" y1="182.3" x2="621.5" y2="326.7" class="t-stem"/><line x1="618.3" y1="294.4" x2="618.3" y2="326.7" class="t-flagbar k2"/><path d="M621.5 173.6 L630.1 182.3 L621.5 190.9 L612.8 182.3 Z" class="t-ms k2"/><text x="623.2" y="308.4" class="t-flag-title">Second paper submitted</text><text x="623.2" y="323.9" class="t-flag-sub">Sep 30, 2028</text><line x1="755.6" y1="25.2" x2="755.6" y2="119.3" class="t-stem"/><line x1="613.9" y1="26.6" x2="613.9" y2="58.2" class="t-flagbar k2"/><path d="M755.6 110.6 L764.3 119.3 L755.6 127.9 L746.9 119.3 Z" class="t-ms k2"/><text x="618.8" y="39.2" class="t-flag-title">Thesis submitted</text><text x="618.8" y="54.7" class="t-flag-sub">May 31, 2029</text><line x1="798.1" y1="182.3" x2="798.1" y2="281.1" class="t-stem"/><line x1="707.3" y1="248.8" x2="707.3" y2="281.1" class="t-flagbar k2"/><path d="M798.1 173.6 L806.8 182.3 L798.1 190.9 L789.4 182.3 Z" class="t-ms k2"/><text x="712.2" y="262.8" class="t-flag-title">Viva</text><text x="712.2" y="278.3" class="t-flag-sub">Aug 16, 2029</text><line x1="286.4" y1="11.2" x2="286.4" y2="236.2" class="t-today"/><line x1="286.4" y1="236.2" x2="286.4" y2="347" class="t-today"/><rect x="210.3" y="347" width="152.3" height="22.4" class="t-today-tag" rx="2"/><text x="286.4" y="362.3" class="t-today-label" text-anchor="middle">Today · Feb 1, 2027</text></svg></div>
+<footer class="sheet-foot"><ul class="legend"><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-done"/></svg>Done</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-active"/></svg>In progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-planned"/></svg>Planned</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 0.5L17.5 6L12 11.5L6.5 6Z" class="t-ms k0"/></svg>Milestone</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><line x1="12" y1="0" x2="12" y2="12" class="t-today"/></svg>Today</li></ul><p class="ft-note" dir="auto">Fictional example. Supervisor meetings every second Tuesday.</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

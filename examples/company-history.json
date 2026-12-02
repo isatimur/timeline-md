@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "Halden & Rowe, 1987–2026",
+  "subtitle": "A small instrument maker, from a garden shed to a harbour workshop",
+  "layout": "history",
+  "theme": "museum",
+  "paper": "a4",
+  "lanes": [
+    { "id": "firm", "label": "The firm" },
+    { "id": "make", "label": "Instruments" },
+    { "id": "place", "label": "Workshops" }
+  ],
+  "items": [
+    { "title": "Two friends, one shed", "lane": "firm", "date": "1987", "notes": "Elsa Halden and Martin Rowe repair ship barometers in a garden shed." },
+    { "title": "The first own barometer", "lane": "make", "date": "1989-06", "notes": "A brass aneroid with a hand-cut dial. Twelve are made that summer." },
+    { "title": "Move to Quay Lane", "lane": "place", "date": "1992-03", "notes": "A rented loft above a sail maker. Room for a lathe and two benches." },
+    { "title": "Tide clocks", "lane": "make", "start": "1994", "end": "2001", "notes": "The tide clock range keeps the lights on through the lean years." },
+    { "title": "First apprentice", "lane": "firm", "date": "1996-09", "notes": "Joan Achterberg joins from the technical college." },
+    { "title": "The storm-glass revival", "lane": "make", "date": "2003-11", "notes": "An old design, made again with modern seals." },
+    { "title": "Workshop fire", "lane": "place", "date": "2006-02", "notes": "No one is hurt. The team works from a neighbour's garage for five months." },
+    { "title": "Harbour workshop opens", "lane": "place", "date": "2007-07", "notes": "A former net store, rebuilt with a public window onto the benches." },
+    { "title": "Repair service for museums", "lane": "firm", "start": "2010", "end": "2018", "notes": "Restoring instruments for maritime collections across the coast." },
+    { "title": "Martin Rowe retires", "lane": "firm", "date": "2014-12", "notes": "He keeps a key and still comes in on Fridays." },
+    { "title": "The Meridian deck clock", "lane": "make", "date": "2016-05", "notes": "The first design drawn by the apprentices." },
+    { "title": "Owned by the workshop", "lane": "firm", "date": "2019-04", "notes": "The makers buy the firm and run it as a co-operative." },
+    { "title": "Open bench Saturdays", "lane": "place", "start": "2021", "end": "2026", "notes": "Anyone can bring a broken instrument and learn to fix it." },
+    { "title": "Forty years of making", "lane": "firm", "date": "2026-06", "notes": "An exhibition in the harbour workshop, with the first shed barometer on loan." }
+  ],
+  "footer": "A fictional company. Every name and event is invented."
+}

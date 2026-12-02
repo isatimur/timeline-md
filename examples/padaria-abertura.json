@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "Abertura da Padaria Forno Velho",
+  "subtitle": "Uma padaria de bairro · da obra ao primeiro pão",
+  "layout": "gantt",
+  "theme": "navy",
+  "paper": "a4",
+  "lang": "pt-PT",
+  "today": "2027-05-20",
+  "range": { "start": "2027-04", "end": "2027-09" },
+  "labels": {
+    "today": "Hoje",
+    "now": "Agora",
+    "next": "A seguir",
+    "later": "Mais tarde",
+    "milestone": "Marco",
+    "dependency": "Depende de",
+    "progress": "Progresso",
+    "planned": "Planeado",
+    "active": "Em curso",
+    "done": "Concluído",
+    "at-risk": "Em risco",
+    "blocked": "Bloqueado"
+  },
+  "lanes": [
+    { "id": "obra", "label": "Obra" },
+    { "id": "equip", "label": "Equipamento" },
+    { "id": "equipa", "label": "Equipa e licenças" },
+    { "id": "marca", "label": "Marca e abertura" }
+  ],
+  "items": [
+    { "id": "projeto", "title": "Projeto de arquitetura", "lane": "obra", "start": "2027-04-01", "end": "2027-04-23", "status": "done", "owner": "Atelier Sá" },
+    { "id": "obras", "title": "Obras de remodelação", "lane": "obra", "start": "2027-04-26", "end": "2027-06-25", "status": "active", "progress": 40, "owner": "Construções Lima", "depends_on": ["projeto"] },
+    { "id": "vistoria", "title": "Vistoria final", "lane": "obra", "date": "2027-07-02", "depends_on": ["obras"] },
+    { "id": "forno", "title": "Encomenda do forno a lenha", "lane": "equip", "start": "2027-04-19", "end": "2027-06-11", "status": "at-risk", "notes": "Prazo de entrega do fabricante por confirmar." },
+    { "id": "instalar", "title": "Instalação do forno", "lane": "equip", "start": "2027-06-28", "end": "2027-07-09", "status": "planned", "depends_on": ["forno", "obras"] },
+    { "id": "balcao", "title": "Balcão e vitrines", "lane": "equip", "start": "2027-07-05", "end": "2027-07-23", "status": "planned", "depends_on": ["obras"] },
+    { "id": "licenca", "title": "Licença de utilização", "lane": "equipa", "start": "2027-05-03", "end": "2027-07-16", "status": "active", "progress": 25, "owner": "Joana Pires" },
+    { "id": "recrutar", "title": "Recrutar dois padeiros", "lane": "equipa", "start": "2027-06-01", "end": "2027-07-02", "status": "planned", "owner": "Joana Pires" },
+    { "id": "formacao", "title": "Formação e receitas", "lane": "equipa", "start": "2027-07-19", "end": "2027-08-13", "status": "planned", "depends_on": ["recrutar", "instalar"] },
+    { "id": "logo", "title": "Logótipo e embalagens", "lane": "marca", "start": "2027-05-10", "end": "2027-06-18", "status": "active", "progress": 60, "owner": "Estúdio Norte" },
+    { "id": "provas", "title": "Provas para os vizinhos", "lane": "marca", "date": "2027-08-21", "depends_on": ["formacao"] },
+    { "id": "abertura", "title": "Abertura ao público", "lane": "marca", "date": "2027-09-04", "depends_on": ["provas", "licenca", "balcao"], "notes": "Sábado de manhã, com pão quente às sete." }
+  ],
+  "footer": "Exemplo fictício. Contacto: ola@example.pt"
+}

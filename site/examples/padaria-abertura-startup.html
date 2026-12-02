@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abertura da Padaria Forno Velho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-startup{--ink:#141414;--muted:#5a5a5a;--plot:#ffffff;--band:#f3f7ff;--grid:#eceef3;--grid-major:#d5d9e2;--axis-bg:#fff;--axis-tick:#e2e5ec;--axis-rule:#141414;--axis-ink:#141414;--axis-muted:#666;
+  --lanehead:#f3f7ff;--lane-ink:#141414;--rowline:#f1f2f5;--risk:#e0245e;--prog:rgba(20,20,20,.28);--dep:#141414;--today:#e0245e;--on-today:#fff;--on-bar:#141414;--rail:#f1f2f5;--stem:#141414;
+  --c0:#ff7a59;--c1:#5b9dff;--c2:#ffd23f;--c3:#2ec4b6;--c4:#ff8fd1;--c5:#9ad94a;--c6:#b9a6ff;--c7:#a5e8ea;
+  --chart-font:"Bricolage Grotesque","Avenir Next","Segoe UI",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;
+  background-color:#fff;background-image:radial-gradient(circle,#e4e6ee .6px,transparent .9px);background-size:calc(var(--k)*5mm) calc(var(--k)*5mm);
+  color:#141414;font-family:var(--chart-font);padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*8mm)}
+.theme-startup .sheet-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.4em;margin-bottom:calc(var(--k)*4.5mm)}
+.theme-startup .hd-mark{order:2;width:calc(var(--k)*9mm);height:calc(var(--k)*9mm);border-radius:50%;background:#5b9dff;border:.6mm solid #141414;box-shadow:.7mm .7mm 0 #141414}
+.theme-startup .hd-text{order:1;flex:1 1 auto;min-width:0}
+.theme-startup .hd-title{display:inline;font-size:2.55em;font-weight:800;line-height:1.12;letter-spacing:-.025em;background:linear-gradient(transparent 58%,#ffd23f 58%,#ffd23f 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.theme-startup .hd-sub{font-size:1.1em;margin-top:.45em;color:#3a3a3a;font-weight:500}
+.theme-startup .hd-meta{order:3;font-family:"Space Mono",ui-monospace,monospace;font-size:.8em;font-weight:700;background:#141414;color:#fff;border-radius:2em;padding:.45em 1em;white-space:nowrap}
+.theme-startup .sheet-foot{margin-top:calc(var(--k)*3mm);font-family:"Space Mono",ui-monospace,monospace;font-size:.74em}
+.theme-startup .chart .t-bar,.theme-startup .chart .t-phase{stroke:#141414;stroke-width:2}
+.theme-startup .chart .t-bar.st-planned{fill-opacity:.35}
+.theme-startup .chart .t-ms{stroke:#141414;stroke-width:2}
+.theme-startup .chart .t-in{font-weight:700}
+.theme-startup .chart .t-axis-major{font-weight:800;font-size:14px}
+.theme-startup .chart .t-axis-minor,.theme-startup .chart .t-today-label{font-family:"Space Mono",monospace}
+.theme-startup .chart .t-lane-label{font-weight:800;font-size:14px}
+.theme-startup .chart .t-lanebar{stroke:#141414;stroke-width:1.5}
+.theme-startup .chart .t-dep{stroke-width:2;stroke-dasharray:1 4.5;stroke-linecap:round}
+.theme-startup .chart .t-flag-title{font-weight:800}
+.theme-startup .ev{grid-template-columns:4.8em 1fr;padding-bottom:1em}
+.theme-startup .ev::before{content:"";position:absolute;top:1.2em;bottom:-.2em;inset-inline-start:5.4em;border-inline-start:.6mm dashed #141414}
+.theme-startup .ev-year span{display:inline-block;font-family:"Space Mono",monospace;font-weight:700;font-size:.92em;background:var(--ev,var(--cc));border:.5mm solid #141414;border-radius:2em;padding:.25em .6em;box-shadow:.5mm .5mm 0 #141414}
+.theme-startup .ev.k0{--cc:#ff7a59}.theme-startup .ev.k1{--cc:#5b9dff}.theme-startup .ev.k2{--cc:#ffd23f}.theme-startup .ev.k3{--cc:#2ec4b6}.theme-startup .ev.k4{--cc:#ff8fd1}.theme-startup .ev.k5{--cc:#9ad94a}.theme-startup .ev.k6{--cc:#b9a6ff}.theme-startup .ev.k7{--cc:#a5e8ea}
+.theme-startup .ev-same .ev-year span{opacity:1;background:#fff}
+.theme-startup .ev-body{background:#fff;border:.5mm solid #141414;border-radius:.8em;padding:.55em .8em .65em;box-shadow:.8mm .8mm 0 #141414}
+.theme-startup .ev-lane{font-family:"Space Mono",monospace;font-size:.68em;font-weight:700;text-transform:uppercase}
+.theme-startup .ev-title{font-size:1.1em;font-weight:800;line-height:1.15}
+.theme-startup .ev-when{font-family:"Space Mono",monospace;font-size:.7em;color:#555;margin-top:.2em}
+.theme-startup .ev-notes{font-size:.86em;line-height:1.38;margin-top:.3em}
+.theme-startup .board{gap:calc(var(--k)*6mm)}
+.theme-startup .col-head{font-size:1.5em;font-weight:800;letter-spacing:-.02em;padding-bottom:.55em}
+.theme-startup .col-n{font-family:"Space Mono",monospace;font-size:.5em;background:#141414;color:#fff;border-radius:2em;padding:.25em .6em}
+.theme-startup .col-count{font-family:"Space Mono",monospace;font-size:.5em;border:.5mm solid #141414;border-radius:2em;padding:.15em .6em;background:#fff}
+.theme-startup .cards{gap:.95em}
+.theme-startup .bc{background:var(--ev,var(--cc));border:.6mm solid #141414;border-radius:.9em;padding:.65em .85em .75em;box-shadow:1mm 1mm 0 #141414}
+.theme-startup .bc:nth-child(odd){transform:rotate(-.6deg)}.theme-startup .bc:nth-child(even){transform:rotate(.5deg)}
+.theme-startup .bc.k0{--cc:#ffb39f}.theme-startup .bc.k1{--cc:#b5d2ff}.theme-startup .bc.k2{--cc:#ffe68f}.theme-startup .bc.k3{--cc:#9fe6df}.theme-startup .bc.k4{--cc:#ffc6e8}.theme-startup .bc.k5{--cc:#cdee9f}.theme-startup .bc.k6{--cc:#ddd3ff}.theme-startup .bc.k7{--cc:#cdf3f4}
+.theme-startup .bc-chips{margin-bottom:.4em}
+.theme-startup .bc-chips span{font-family:"Space Mono",monospace;font-size:.62em;font-weight:700;background:#fff;border:.4mm solid #141414;border-radius:2em;padding:.1em .55em}
+.theme-startup .bc-status.st-at-risk,.theme-startup .bc-status.st-blocked{background:#e0245e;color:#fff}
+.theme-startup .bc-title{font-size:1.12em;font-weight:800;line-height:1.15}
+.theme-startup .bc-when{font-family:"Space Mono",monospace;font-size:.7em;margin-top:.3em}
+.theme-startup .bc-prog{background:#fff;border:.4mm solid #141414;margin-top:.5em;height:.55em}
+.theme-startup .bc-prog span{background:#141414}
+.theme-startup .bc-notes{font-size:.84em;line-height:1.36;margin-top:.35em}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-startup layout-gantt" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">Abertura da Padaria Forno Velho</h1><p class="hd-sub" dir="auto">Uma padaria de bairro · da obra ao primeiro pão</p></div><p class="hd-meta" dir="auto">abr. – set. 2027</p></header>
+<div class="sheet-body"><svg class="chart chart-gantt" viewBox="0 0 1200 693.9" data-vbw="1200" data-vbh="693.9" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Abertura da Padaria Forno Velho: Gantt chart, 12 items" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tl1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8.1" markerHeight="8.1" orient="auto"><path d="M0 1L10 5L0 9z" class="t-arrowhead"/></marker><pattern id="tl1-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="7" class="t-hatch"/></pattern></defs><rect x="0" y="49.4" width="1200" height="612" class="t-plot"/><rect x="0" y="203.5" width="1200" height="151.9" class="t-band"/><line x1="0" y1="203.5" x2="1200" y2="203.5" class="t-lanesep"/><line x1="0" y1="355.4" x2="1200" y2="355.4" class="t-lanesep"/><rect x="0" y="507.2" width="1200" height="151.9" class="t-band"/><line x1="0" y1="507.2" x2="1200" y2="507.2" class="t-lanesep"/><line x1="297.1" y1="49.4" x2="297.1" y2="661.4" class="t-grid"/><line x1="476.9" y1="49.4" x2="476.9" y2="661.4" class="t-grid"/><line x1="650.9" y1="49.4" x2="650.9" y2="661.4" class="t-grid"/><line x1="830.6" y1="49.4" x2="830.6" y2="661.4" class="t-grid"/><line x1="1010.4" y1="49.4" x2="1010.4" y2="661.4" class="t-grid"/><rect x="0" y="0" width="1200" height="49.4" class="t-axis"/><text x="129.6" y="17" class="t-axis-major">2027</text><line x1="297.1" y1="24.7" x2="297.1" y2="49.4" class="t-axis-tick"/><line x1="476.9" y1="24.7" x2="476.9" y2="49.4" class="t-axis-tick"/><line x1="650.9" y1="24.7" x2="650.9" y2="49.4" class="t-axis-tick"/><line x1="830.6" y1="24.7" x2="830.6" y2="49.4" class="t-axis-tick"/><line x1="1010.4" y1="24.7" x2="1010.4" y2="49.4" class="t-axis-tick"/><text x="210.1" y="41.2" class="t-axis-minor" text-anchor="middle">abr</text><text x="387" y="41.2" class="t-axis-minor" text-anchor="middle">mai</text><text x="563.9" y="41.2" class="t-axis-minor" text-anchor="middle">jun</text><text x="740.7" y="41.2" class="t-axis-minor" text-anchor="middle">jul</text><text x="920.5" y="41.2" class="t-axis-minor" text-anchor="middle">ago</text><text x="1097.4" y="41.2" class="t-axis-minor" text-anchor="middle">set</text><line x1="0" y1="49.4" x2="1200" y2="49.4" class="t-axis-rule"/><rect x="6.5" y="58.5" width="3.6" height="138.2" class="t-lanebar k0"/><text x="15.6" y="132.3" class="t-lane-label">Obra</text><rect x="6.5" y="210.4" width="3.6" height="138.2" class="t-lanebar k1"/><text x="15.6" y="284.1" class="t-lane-label">Equipamento</text><rect x="6.5" y="362.2" width="3.6" height="138.2" class="t-lanebar k2"/><text x="15.6" y="428.2" class="t-lane-label">Equipa e</text><text x="15.6" y="443.8" class="t-lane-label">licenças</text><rect x="6.5" y="514.1" width="3.6" height="138.2" class="t-lanebar k3"/><text x="15.6" y="580" class="t-lane-label">Marca e</text><text x="15.6" y="595.6" class="t-lane-label">abertura</text><line x1="114" y1="49.4" x2="114" y2="661.4" class="t-colrule"/><g class="t-deps"><path d="M249.2 95 L249.2 119.6 Q249.2 127.6 257.2 127.6 L268.1 127.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M614.6 143.7 L614.6 168.3 Q614.6 176.3 622.6 176.3 L650.2 176.3" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M533.4 246.8 L533.4 271.5 Q533.4 279.5 541.4 279.5 L633.5 279.5" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M614.6 143.7 L614.6 271.5 Q614.6 279.5 622.6 279.5 L633.5 279.5" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M614.6 143.7 L614.6 320.1 Q614.6 328.1 622.6 328.1 L674 328.1" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M655.2 447.4 L655.2 472 Q655.2 480 663.2 480 L755.2 480" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M695.8 295.5 L695.8 299.6 Q695.8 303.8 699.9 303.8 L890.4 303.8 Q898.4 303.8 898.4 311.8 L898.4 447.6 Q898.4 455.6 890.4 455.6 L754.1 455.6 Q746.1 455.6 746.1 463.6 L746.1 475.4 Q746.1 480 750.7 480 L755.2 480" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M898.7 496 L898.7 575.2 Q898.7 583.2 906.7 583.2 L940.2 583.2" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M949.5 592.5 L949.5 623.8 Q949.5 631.8 957.5 631.8 L1021.4 631.8" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M736.4 398.7 L736.4 402.8 Q736.4 407 740.5 407 L1004.3 407 Q1012.3 407 1012.3 415 L1012.3 627.3 Q1012.3 631.8 1016.8 631.8 L1021.4 631.8" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M777 344.2 L777 348.3 Q777 352.5 781.1 352.5 L1004.3 352.5 Q1012.3 352.5 1012.3 360.5 L1012.3 627.3 Q1012.3 631.8 1016.8 631.8 L1021.4 631.8" class="t-dep" marker-end="url(#tl1-arr)"/></g><rect x="123.1" y="62.9" width="133.4" height="32.1" class="t-bar k0 st-done" rx="16.1"/><text x="262.3" y="83.1" class="t-out">Projeto de arquitetura · Atelier Sá</text><rect x="268.1" y="111.5" width="353.8" height="32.1" class="t-bar k0 st-active" rx="16.1"/><rect x="268.1" y="137.2" width="141.5" height="6.4" class="t-prog"/><text x="275.2" y="131.7" class="t-in">Obras de remodelação</text><text x="627.7" y="131.5" class="t-side">Construções Lima</text><path d="M659.5 166.9 L668.9 176.3 L659.5 185.6 L650.2 176.3 Z" class="t-ms k0"/><text x="674.8" y="180.4" class="t-out">Vistoria final · 2 jul. 2027</text><rect x="227.5" y="214.7" width="313.2" height="32.1" class="t-bar k1 st-at-risk" rx="16.1"/><text x="234.6" y="234.9" class="t-in">Encomenda do forno a lenha</text><rect x="633.5" y="263.4" width="69.6" height="32.1" class="t-bar k1 st-planned" rx="16.1"/><text x="708.9" y="283.6" class="t-out">Instalação do forno</text><rect x="674" y="312.1" width="110.2" height="32.1" class="t-bar k1 st-planned" rx="16.1"/><text x="790.1" y="332.3" class="t-out">Balcão e vitrines</text><rect x="308.7" y="366.6" width="435" height="32.1" class="t-bar k2 st-active" rx="16.1"/><rect x="308.7" y="392.3" width="108.7" height="6.4" class="t-prog"/><text x="315.8" y="386.8" class="t-in">Licença de utilização</text><text x="749.5" y="386.6" class="t-side">Joana Pires</text><rect x="476.9" y="415.2" width="185.6" height="32.1" class="t-bar k2 st-planned" rx="16.1"/><text x="484" y="435.4" class="t-in light">Recrutar dois padeiros</text><text x="668.3" y="435.2" class="t-side">Joana Pires</text><rect x="755.2" y="463.9" width="150.8" height="32.1" class="t-bar k2 st-planned" rx="16.1"/><text x="762.4" y="484.1" class="t-in light">Formação e receitas</text><rect x="349.3" y="518.4" width="232" height="32.1" class="t-bar k3 st-active" rx="16.1"/><rect x="349.3" y="544.1" width="139.2" height="6.4" class="t-prog"/><text x="356.4" y="538.6" class="t-in">Logótipo e embalagens</text><text x="587.1" y="538.4" class="t-side">Estúdio Norte</text><path d="M949.5 573.8 L958.9 583.2 L949.5 592.5 L940.2 583.2 Z" class="t-ms k3"/><text x="934.3" y="578.8" class="t-out" text-anchor="end">Provas para os vizinhos · 21 ago. 2027</text><path d="M1030.7 622.5 L1040.1 631.8 L1030.7 641.2 L1021.4 631.8 Z" class="t-ms k3"/><text x="1015.5" y="627.5" class="t-out" text-anchor="end">Abertura ao público · 4 set. 2027</text><line x1="410.2" y1="49.4" x2="410.2" y2="661.4" class="t-today"/><rect x="340.3" y="667.9" width="139.8" height="21.5" class="t-today-tag" rx="2"/><text x="410.2" y="682.7" class="t-today-label" text-anchor="middle">Hoje · 20 mai. 2027</text></svg></div>
+<footer class="sheet-foot"><ul class="legend"><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-done"/></svg>Concluído</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-active"/></svg>Em curso</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-planned"/></svg>Planeado</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-at-risk"/></svg>Em risco</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0"/><rect x="1" y="8" width="14" height="2" class="t-prog"/></svg>Progresso</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 0.5L17.5 6L12 11.5L6.5 6Z" class="t-ms k0"/></svg>Marco</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 3H10Q12 3 12 5V9H20" class="t-dep"/><path d="M19 6L23 9L19 12Z" class="t-arrowhead"/></svg>Depende de</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><line x1="12" y1="0" x2="12" y2="12" class="t-today"/></svg>Hoje</li></ul><p class="ft-note" dir="auto">Exemplo fictício. Contacto: ola@example.pt</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

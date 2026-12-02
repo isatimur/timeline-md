@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "timeline-md",
+  "displayName": "Timeline",
+  "version": "0.1.0",
+  "description": "Describe your plan, get a roadmap or timeline you can print, present or put on the wall. Gantt charts, roadmap boards, milestone strips and history timelines as one print-ready HTML file, with five themes and CSV and iCalendar export. Install: /plugin marketplace add isatimur/timeline-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/timeline-md/",
+  "repository": "https://github.com/isatimur/timeline-md",
+  "license": "MIT",
+  "keywords": ["timeline", "gantt", "roadmap", "print", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

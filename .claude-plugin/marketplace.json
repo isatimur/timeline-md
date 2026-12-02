@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "timeline-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Describe your plan, get a roadmap or timeline you can print, present or put on the wall. Install via /plugin marketplace add isatimur/timeline-md or npx skills add isatimur/timeline-md.",
+  "plugins": [
+    {
+      "name": "timeline-md",
+      "source": "./",
+      "description": "timeline-md skill: a plan in plain words → JSON → validate → theme previews → a Gantt chart, roadmap board, milestone strip or history timeline as one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/timeline-md/",
+      "license": "MIT",
+      "keywords": ["timeline", "gantt", "roadmap", "print", "pdf", "agent-skill"]
+    }
+  ]
+}

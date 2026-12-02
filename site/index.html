@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline · Describe your plan, get a roadmap or timeline you can print, present or put on the wall.</title>
+<meta name="description" content="Describe your plan, get a roadmap or timeline you can print, present or put on the wall. Gantt charts, roadmap boards, milestone strips and history timelines. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/timeline-md/">
+<meta name="theme-color" content="#f4f5f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Timeline">
+<meta property="og:description" content="Describe your plan, get a roadmap or timeline you can print, present or put on the wall.">
+<meta property="og:url" content="https://isatimur.github.io/timeline-md/">
+<meta property="og:image" content="https://isatimur.github.io/timeline-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Timeline: a Gantt chart with lanes, a red today line and dependency arrows, rendered by timeline-md.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="timeline-md home"><span class="mark" aria-hidden="true"></span>timeline-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#layouts">Layouts</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/timeline-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="ruler" aria-hidden="true">
+      <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+    </div>
+    <div class="today" aria-hidden="true"><span>Today</span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Timeline · an open-source agent skill</p>
+        <h1 id="hero-title">Describe your plan. Get a timeline you can <em>print, present</em> or put on the wall.</h1>
+        <p class="lede">Tell your coding agent what has to happen and when. It writes a small JSON file, checks it, and draws a Gantt chart, a roadmap board, a milestone strip or a history timeline.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/product-launch-swiss.html">Open a real example</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="sheet sheet-back"><img src="shots/company-history.jpg" width="1798" height="1270" alt=""></div>
+        <a class="sheet sheet-front" href="examples/product-launch-swiss.html"><img src="shots/product-launch.jpg" width="1798" height="1270" alt="A Gantt chart for a fictional app launch: four lanes, bars by status, arrows between dependent tasks and a red today line."></a>
+        <figcaption>Real output from the engine. No mock-ups.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">01 · How it works</p>
+      <h2 id="how-title">Three steps, one page.</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Describe it</h3>
+          <p>Paste your notes or say it out loud: tasks, dates, who does what, what waits for what. The agent asks only for what is missing. It never invents a date.</p>
+          <pre><code>“Kitchen strip out the week of 22 March, then plumbing and electrics, plaster, fit the kitchen, party on 21 May.”</code></pre>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>Pick a look</h3>
+          <p>The agent shows your plan in three themes side by side. You pick one. Every theme works with every layout.</p>
+          <pre><code>timeline-md preview plan.json</code></pre>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>Print, present or share</h3>
+          <p>One HTML file for A4, A3, Letter or Tabloid, a 1920 × 1080 slide, or a web page. Export the items to CSV and the milestones to your calendar.</p>
+          <pre><code>timeline-md render plan.json --paper a3</code></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="layouts" aria-labelledby="layouts-title">
+    <div class="wrap">
+      <p class="kicker">02 · Layouts</p>
+      <h2 id="layouts-title">Four ways to draw time.</h2>
+      <div class="layouts">
+        <figure class="wide">
+          <a href="examples/house-renovation-startup.html"><img src="shots/house-renovation.jpg" width="1798" height="1270" loading="lazy" alt="Gantt chart of a fictional home renovation: bright pill bars in four lanes, weekly columns, dotted arrows from task to task and a today line."></a>
+          <figcaption><b>Gantt</b> Lanes, a week, month or quarter axis, a today line, milestones and arrows that route around the bars.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/conference-planning-startup.html"><img src="shots/conference-planning.jpg" width="1798" height="1270" loading="lazy" alt="Now, next, later roadmap board for a fictional design conference, with colour-coded sticker cards."></a>
+          <figcaption><b>Board</b> Now, next, later. The dates sort the cards, or you choose.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/phd-timeline-blueprint.html"><img src="shots/phd-timeline.jpg" width="1798" height="1270" loading="lazy" alt="Milestone strip of a fictional four-year PhD on drafting blue: phases along a band, milestones flagged above and below."></a>
+          <figcaption><b>Strip</b> Phases on one band, milestones flagged above and below. Labels never collide.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/company-history-museum.html"><img src="shots/company-history.jpg" width="1798" height="1270" loading="lazy" alt="History timeline of a fictional instrument maker from 1987 to 2026 in gilt numerals on dark green."></a>
+          <figcaption><b>History</b> Forty years in three columns, with big year numerals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/padaria-abertura-navy.html"><img src="shots/padaria-abertura.jpg" width="1798" height="1270" loading="lazy" alt="Gantt chart in Portuguese for opening a fictional bakery, with a navy header band and month names in Portuguese."></a>
+          <figcaption><b>Any language</b> Month names follow <code>lang</code>. Right-to-left scripts work too.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="band band-ink" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">03 · Themes</p>
+      <h2 id="themes-title">Five themes, five type pairings.</h2>
+      <p class="section-lede">Each theme changes the type, the colours and how bars carry their labels. Open any one to see the page itself.</p>
+      <ul class="themes">
+        <li><a href="examples/product-launch-swiss.html"><img src="shots/product-launch.jpg" width="1798" height="1270" loading="lazy" alt="Swiss theme: black and red, a grotesk headline, task names in a ruled column."></a><p><b>swiss</b> Archivo and IBM Plex Mono. Black, white and one signal red.</p></li>
+        <li><a href="examples/padaria-abertura-navy.html"><img src="shots/padaria-abertura.jpg" width="1798" height="1270" loading="lazy" alt="Navy theme: a serif title on a navy band with a gold rule, a navy date axis."></a><p><b>navy</b> Newsreader on a navy band. Ready for the board room.</p></li>
+        <li><a href="examples/house-renovation-startup.html"><img src="shots/house-renovation.jpg" width="1798" height="1270" loading="lazy" alt="Startup theme: bright pill bars with ink outlines and a yellow marker highlight on the title."></a><p><b>startup</b> Bricolage Grotesque. Bright pills, ink outlines.</p></li>
+        <li><a href="examples/company-history-museum.html"><img src="shots/company-history.jpg" width="1798" height="1270" loading="lazy" alt="Museum theme: gilt Garamond year numerals on a deep green wall."></a><p><b>museum</b> Cormorant Garamond in gilt on a green wall.</p></li>
+        <li><a href="examples/phd-timeline-blueprint.html"><img src="shots/phd-timeline.jpg" width="1798" height="1270" loading="lazy" alt="Blueprint theme: white line work and outlined phases on a blue drafting grid."></a><p><b>blueprint</b> Plex Mono and Barlow Condensed on drafting blue.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="outputs" aria-labelledby="outputs-title">
+    <div class="wrap outputs">
+      <div>
+        <p class="kicker">04 · Outputs</p>
+        <h2 id="outputs-title">Paper, screen and calendar.</h2>
+        <ul class="facts">
+          <li><b>Print</b> A4, A3, US Letter and Tabloid, all landscape. Every example prints on one page; a check proves it.</li>
+          <li><b>Present</b> A 1920 × 1080 slide, as HTML or as a PNG when Playwright is installed.</li>
+          <li><b>Publish</b> A responsive web page for a wiki or an intranet.</li>
+          <li><b>Export</b> CSV of every item, and an iCalendar file of the milestones.</li>
+          <li><b>Trust the dates</b> UTC maths with ISO weeks and quarters, tested on leap years and plans that cross a year end.</li>
+          <li><b>Safe and plain</b> All text is escaped. One Node script, no dependencies.</li>
+        </ul>
+      </div>
+      <figure class="slide">
+        <a href="examples/product-launch-slide.html"><img src="shots/slide.jpg" width="1440" height="810" loading="lazy" alt="The launch plan as a 16 by 9 slide."></a>
+        <figcaption>The same plan as a 1920 × 1080 slide.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">05 · Install</p>
+      <h2 id="install-title">Install in one line.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/timeline-md
+/plugin install timeline-md@timeline-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/timeline-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/timeline-md render plan.json --out plan.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF and PNG.</p>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker">06 · Examples</p>
+      <h2 id="examples-title">Six fictional plans to start from.</h2>
+      <p class="section-lede">Every name, company and date is invented. Each plan opens in all five themes and as a web page.</p>
+      <ul class="examples">
+        <li><b>Product launch</b> <span>Gantt · 17 items</span><a href="examples/product-launch-swiss.html">swiss</a><a href="examples/product-launch-navy.html">navy</a><a href="examples/product-launch-startup.html">startup</a><a href="examples/product-launch-museum.html">museum</a><a href="examples/product-launch-blueprint.html">blueprint</a><a href="examples/product-launch-web.html">web</a></li>
+        <li><b>House renovation</b> <span>Gantt · weeks</span><a href="examples/house-renovation-swiss.html">swiss</a><a href="examples/house-renovation-navy.html">navy</a><a href="examples/house-renovation-startup.html">startup</a><a href="examples/house-renovation-museum.html">museum</a><a href="examples/house-renovation-blueprint.html">blueprint</a><a href="examples/house-renovation-web.html">web</a></li>
+        <li><b>PhD plan</b> <span>Strip · four years</span><a href="examples/phd-timeline-swiss.html">swiss</a><a href="examples/phd-timeline-navy.html">navy</a><a href="examples/phd-timeline-startup.html">startup</a><a href="examples/phd-timeline-museum.html">museum</a><a href="examples/phd-timeline-blueprint.html">blueprint</a><a href="examples/phd-timeline-web.html">web</a></li>
+        <li><b>Company history, 1987–2026</b> <span>History</span><a href="examples/company-history-swiss.html">swiss</a><a href="examples/company-history-navy.html">navy</a><a href="examples/company-history-startup.html">startup</a><a href="examples/company-history-museum.html">museum</a><a href="examples/company-history-blueprint.html">blueprint</a><a href="examples/company-history-web.html">web</a></li>
+        <li><b>Conference planning</b> <span>Board</span><a href="examples/conference-planning-swiss.html">swiss</a><a href="examples/conference-planning-navy.html">navy</a><a href="examples/conference-planning-startup.html">startup</a><a href="examples/conference-planning-museum.html">museum</a><a href="examples/conference-planning-blueprint.html">blueprint</a><a href="examples/conference-planning-web.html">web</a></li>
+        <li><b>Abertura de uma padaria</b> <span>Gantt · Português</span><a href="examples/padaria-abertura-swiss.html">swiss</a><a href="examples/padaria-abertura-navy.html">navy</a><a href="examples/padaria-abertura-startup.html">startup</a><a href="examples/padaria-abertura-museum.html">museum</a><a href="examples/padaria-abertura-blueprint.html">blueprint</a><a href="examples/padaria-abertura-web.html">web</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>timeline-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/timeline-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

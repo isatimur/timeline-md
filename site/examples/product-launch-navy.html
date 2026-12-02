@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Notes 2.0 launch plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-navy{--ink:#14213a;--muted:#56657a;--plot:#fff;--band:#f4f6fa;--grid:#eef1f6;--grid-major:#cfd7e3;--axis-bg:#0a2342;--axis-tick:rgba(255,255,255,.18);--axis-rule:#0a2342;--axis-ink:#fff;--axis-muted:#b7c4d8;
+  --lanehead:#eaf0f7;--lane-ink:#0a2342;--rowline:#f0f3f8;--risk:#c2410c;--prog:rgba(255,255,255,.55);--dep:#56657a;--today:#c9972e;--on-today:#0a2342;--on-bar:#fff;--rail:#eef1f6;--stem:#9aa7ba;
+  --c0:#0a2342;--c1:#2d6a9f;--c2:#178f86;--c3:#c9972e;--c4:#7d8da5;--c5:#8c2f39;--c6:#4f7a8a;--c7:#a8b6cc;
+  --chart-font:"Public Sans","Segoe UI",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;
+  background:#fff;color:#14213a;font-family:var(--chart-font);padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*8mm)}
+.theme-navy .sheet-head{margin:calc(var(--k)*-11mm) calc(var(--k)*-12mm) calc(var(--k)*5mm);padding:calc(var(--k)*8mm) calc(var(--k)*12mm) calc(var(--k)*6mm);background:#0a2342;color:#fff;display:grid;grid-template-columns:1fr auto;gap:.2em 2em;align-items:end;border-bottom:calc(var(--k)*1.4mm) solid #c9972e}
+.theme-navy .hd-mark{display:none}
+.theme-navy .hd-title{font-family:"Newsreader","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-weight:500;font-size:2.45em;line-height:1.02;letter-spacing:-.01em}
+.theme-navy .hd-sub{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.12em;color:#c9d5e6;margin-top:.3em}
+.theme-navy .hd-meta{font-size:.78em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9972e;text-align:end}
+.theme-navy .sheet-foot{margin-top:calc(var(--k)*2.6mm);padding-top:calc(var(--k)*2mm);border-top:.25mm solid #cfd7e3;font-size:.76em;color:#56657a}
+.theme-navy .ft-note{font-style:italic;font-family:"Newsreader",Georgia,serif;font-size:1.08em}
+.theme-navy .chart .t-axis-major{font-weight:600;letter-spacing:.04em}
+.theme-navy .chart .t-lane-label{font-family:"Newsreader",Georgia,serif;font-size:14px;font-weight:600}
+.theme-navy .chart .t-today{stroke-dasharray:5 3}
+.theme-navy .ev{grid-template-columns:5em 1fr}
+.theme-navy .ev::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:5.55em;width:.4mm;background:#cfd7e3}
+.theme-navy .ev::after{content:"";position:absolute;top:.5em;inset-inline-start:calc(5.55em - .32em);width:.8em;height:.8em;border-radius:50%;background:#fff;border:.6mm solid var(--ev,#0a2342)}
+.theme-navy .ev-year{font-family:"Newsreader",Georgia,serif;font-size:1.6em;line-height:1;color:#0a2342;font-weight:500}
+.theme-navy .ev-body{padding-inline-start:1em}
+.theme-navy .ev-lane{font-size:.66em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c9972e}
+.theme-navy .ev-title{font-family:"Newsreader",Georgia,serif;font-size:1.18em;font-weight:600;line-height:1.15;color:#0a2342}
+.theme-navy .ev-when{font-size:.74em;color:#56657a;margin-top:.2em}
+.theme-navy .ev-notes{font-size:.85em;line-height:1.4;margin-top:.35em}
+.theme-navy .board{gap:calc(var(--k)*5mm)}
+.theme-navy .col{background:#f4f6fa;padding:0 .9em .9em;border-top:calc(var(--k)*1.2mm) solid #0a2342}
+.theme-navy .col-next{border-top-color:#2d6a9f}.theme-navy .col-later{border-top-color:#a8b6cc}
+.theme-navy .col-head{padding:.7em 0;font-family:"Newsreader",Georgia,serif;font-size:1.4em;font-weight:500;color:#0a2342}
+.theme-navy .col-n{font-family:"Public Sans",sans-serif;font-size:.5em;font-weight:700;letter-spacing:.1em;color:#c9972e}
+.theme-navy .col-count{font-family:"Public Sans",sans-serif;font-size:.55em;font-weight:700;background:#0a2342;color:#fff;border-radius:1em;padding:.15em .65em}
+.theme-navy .bc{background:#fff;border-radius:3px;padding:.7em .85em .75em;box-shadow:0 1px 0 #dfe5ee,0 0 0 .25mm #e3e8f0;border-inline-start:1.2mm solid var(--ev,var(--cc))}
+.theme-navy .bc.k0{--cc:#0a2342}.theme-navy .bc.k1{--cc:#2d6a9f}.theme-navy .bc.k2{--cc:#178f86}.theme-navy .bc.k3{--cc:#c9972e}.theme-navy .bc.k4{--cc:#7d8da5}.theme-navy .bc.k5{--cc:#8c2f39}.theme-navy .bc.k6{--cc:#4f7a8a}.theme-navy .bc.k7{--cc:#a8b6cc}
+.theme-navy .bc-chips{font-size:.64em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#56657a;margin-bottom:.35em}
+.theme-navy .bc-status{color:#0a2342}
+.theme-navy .bc-status.st-at-risk,.theme-navy .bc-status.st-blocked{color:#c2410c}
+.theme-navy .bc-title{font-family:"Newsreader",Georgia,serif;font-size:1.1em;font-weight:600;line-height:1.18;color:#0a2342}
+.theme-navy .bc-when{font-size:.74em;color:#56657a;margin-top:.25em}
+.theme-navy .bc-prog{background:#e7ecf3;margin-top:.5em}
+.theme-navy .bc-prog span{background:#178f86}
+.theme-navy .bc-notes{font-size:.82em;line-height:1.38;margin-top:.35em;color:#33425c}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-navy layout-gantt" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">Lumen Notes 2.0 launch plan</h1><p class="hd-sub" dir="auto">Fernway Labs · from spec to public launch</p></div><p class="hd-meta" dir="auto">Jan – Jun 2027</p></header>
+<div class="sheet-body"><svg class="chart chart-gantt" viewBox="0 0 1200 677.7" data-vbw="1200" data-vbh="677.7" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Lumen Notes 2.0 launch plan: Gantt chart, 17 items" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tl1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8.1" markerHeight="8.1" orient="auto"><path d="M0 1L10 5L0 9z" class="t-arrowhead"/></marker><pattern id="tl1-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="7" class="t-hatch"/></pattern></defs><rect x="0" y="49.4" width="1200" height="595.8" class="t-plot"/><line x1="369.9" y1="49.4" x2="369.9" y2="645.2" class="t-grid"/><line x1="522" y1="49.4" x2="522" y2="645.2" class="t-grid"/><line x1="690.3" y1="49.4" x2="690.3" y2="645.2" class="t-grid"/><line x1="853.2" y1="49.4" x2="853.2" y2="645.2" class="t-grid"/><line x1="1021.5" y1="49.4" x2="1021.5" y2="645.2" class="t-grid"/><rect x="0" y="0" width="1200" height="49.4" class="t-axis"/><text x="208.1" y="17" class="t-axis-major">2027</text><line x1="369.9" y1="24.7" x2="369.9" y2="49.4" class="t-axis-tick"/><line x1="522" y1="24.7" x2="522" y2="49.4" class="t-axis-tick"/><line x1="690.3" y1="24.7" x2="690.3" y2="49.4" class="t-axis-tick"/><line x1="853.2" y1="24.7" x2="853.2" y2="49.4" class="t-axis-tick"/><line x1="1021.5" y1="24.7" x2="1021.5" y2="49.4" class="t-axis-tick"/><text x="285.8" y="41.2" class="t-axis-minor" text-anchor="middle">Jan</text><text x="446" y="41.2" class="t-axis-minor" text-anchor="middle">Feb</text><text x="606.1" y="41.2" class="t-axis-minor" text-anchor="middle">Mar</text><text x="771.7" y="41.2" class="t-axis-minor" text-anchor="middle">Apr</text><text x="937.3" y="41.2" class="t-axis-minor" text-anchor="middle">May</text><text x="1103" y="41.2" class="t-axis-minor" text-anchor="middle">Jun</text><line x1="0" y1="49.4" x2="1200" y2="49.4" class="t-axis-rule"/><rect x="0" y="54.6" width="1200" height="27.3" class="t-lanehead"/><rect x="7.8" y="64.2" width="8.1" height="8.1" class="t-swatch k0"/><text x="22.4" y="72.9" class="t-lane-label">Product and engineering</text><rect x="0" y="222" width="1200" height="27.3" class="t-lanehead"/><rect x="7.8" y="231.6" width="8.1" height="8.1" class="t-swatch k1"/><text x="22.4" y="240.3" class="t-lane-label">Design</text><rect x="0" y="333.3" width="1200" height="27.3" class="t-lanehead"/><rect x="7.8" y="342.9" width="8.1" height="8.1" class="t-swatch k2"/><text x="22.4" y="351.6" class="t-lane-label">Marketing</text><rect x="0" y="500.7" width="1200" height="27.3" class="t-lanehead"/><rect x="7.8" y="510.3" width="8.1" height="8.1" class="t-swatch k3"/><text x="22.4" y="519" class="t-lane-label">Support and operations</text><line x1="0" y1="109.9" x2="1200" y2="109.9" class="t-rowline"/><text x="16.9" y="100.3" class="t-row-label">Write the 2.0 spec</text><line x1="0" y1="137.9" x2="1200" y2="137.9" class="t-rowline"/><text x="16.9" y="128.3" class="t-row-label">Sync engine rewrite</text><line x1="0" y1="165.9" x2="1200" y2="165.9" class="t-rowline"/><text x="16.9" y="156.4" class="t-row-label">Block editor</text><line x1="0" y1="194" x2="1200" y2="194" class="t-rowline"/><text x="16.9" y="184.4" class="t-row-label">Private beta build</text><line x1="0" y1="222" x2="1200" y2="222" class="t-rowline"/><text x="16.9" y="212.4" class="t-row-label">Performance pass</text><line x1="0" y1="277.3" x2="1200" y2="277.3" class="t-rowline"/><text x="16.9" y="267.7" class="t-row-label">User interviews</text><line x1="0" y1="305.3" x2="1200" y2="305.3" class="t-rowline"/><text x="16.9" y="295.7" class="t-row-label">New interface design</text><line x1="0" y1="333.3" x2="1200" y2="333.3" class="t-rowline"/><text x="16.9" y="323.7" class="t-row-label">Launch visuals</text><line x1="0" y1="388.6" x2="1200" y2="388.6" class="t-rowline"/><text x="16.9" y="379" class="t-row-label">Launch story and messaging</text><line x1="0" y1="416.6" x2="1200" y2="416.6" class="t-rowline"/><text x="16.9" y="407" class="t-row-label">Launch website</text><line x1="0" y1="444.6" x2="1200" y2="444.6" class="t-rowline"/><text x="16.9" y="435.1" class="t-row-label">Private beta</text><line x1="0" y1="472.7" x2="1200" y2="472.7" class="t-rowline"/><text x="16.9" y="463.1" class="t-row-label">Press preview</text><line x1="0" y1="500.7" x2="1200" y2="500.7" class="t-rowline"/><text x="16.9" y="491.1" class="t-row-label">Public launch</text><line x1="0" y1="556" x2="1200" y2="556" class="t-rowline"/><text x="16.9" y="546.4" class="t-row-label">Help centre rewrite</text><line x1="0" y1="584" x2="1200" y2="584" class="t-rowline"/><text x="16.9" y="574.4" class="t-row-label">Support team training</text><line x1="0" y1="612" x2="1200" y2="612" class="t-rowline"/><text x="16.9" y="602.4" class="t-row-label">Move 1.x accounts</text><line x1="0" y1="640" x2="1200" y2="640" class="t-rowline"/><text x="16.9" y="630.4" class="t-row-label">Launch review</text><line x1="192.5" y1="81.9" x2="192.5" y2="109.9" class="t-colrule"/><line x1="192.5" y1="109.9" x2="192.5" y2="137.9" class="t-colrule"/><line x1="192.5" y1="137.9" x2="192.5" y2="165.9" class="t-colrule"/><line x1="192.5" y1="165.9" x2="192.5" y2="194" class="t-colrule"/><line x1="192.5" y1="194" x2="192.5" y2="222" class="t-colrule"/><line x1="192.5" y1="249.3" x2="192.5" y2="277.3" class="t-colrule"/><line x1="192.5" y1="277.3" x2="192.5" y2="305.3" class="t-colrule"/><line x1="192.5" y1="305.3" x2="192.5" y2="333.3" class="t-colrule"/><line x1="192.5" y1="360.6" x2="192.5" y2="388.6" class="t-colrule"/><line x1="192.5" y1="388.6" x2="192.5" y2="416.6" class="t-colrule"/><line x1="192.5" y1="416.6" x2="192.5" y2="444.6" class="t-colrule"/><line x1="192.5" y1="444.6" x2="192.5" y2="472.7" class="t-colrule"/><line x1="192.5" y1="472.7" x2="192.5" y2="500.7" class="t-colrule"/><line x1="192.5" y1="528" x2="192.5" y2="556" class="t-colrule"/><line x1="192.5" y1="556" x2="192.5" y2="584" class="t-colrule"/><line x1="192.5" y1="584" x2="192.5" y2="612" class="t-colrule"/><line x1="192.5" y1="612" x2="192.5" y2="640" class="t-colrule"/><g class="t-deps"><path d="M313.8 103.8 L313.8 106.8 Q313.8 109.9 310.7 109.9 L290.8 109.9 Q284.8 109.9 284.8 115.9 L284.8 119.4 Q284.8 123.9 289.4 123.9 L293.9 123.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M313.8 103.8 L313.8 106.8 Q313.8 109.9 310.7 109.9 L287.7 109.9 Q281.7 109.9 281.7 115.9 L281.7 131.9 Q281.7 137.9 287.7 137.9 L354.8 137.9 Q360.8 137.9 360.8 143.9 L360.8 147.4 Q360.8 151.9 365.4 151.9 L369.9 151.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M617.9 131.8 L617.9 134.8 Q617.9 137.9 620.9 137.9 L750.6 137.9 Q756.6 137.9 756.6 143.9 L756.6 159.9 Q756.6 165.9 750.6 165.9 L724.9 165.9 Q718.9 165.9 718.9 171.9 L718.9 175.4 Q718.9 179.9 723.5 179.9 L728 179.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M693.9 159.8 L693.9 173.9 Q693.9 179.9 699.9 179.9 L728 179.9" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M736.4 188.4 L736.4 202 Q736.4 208 742.4 208 L750 208" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M389.8 271.1 L389.8 274.2 Q389.8 277.3 386.7 277.3 L366.8 277.3 Q360.8 277.3 360.8 283.3 L360.8 286.7 Q360.8 291.3 365.4 291.3 L369.9 291.3" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M579.8 299.1 L579.8 313.3 Q579.8 319.3 585.8 319.3 L598 319.3" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M655.9 382.5 L655.9 396.6 Q655.9 402.6 661.9 402.6 L674 402.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M769.9 327.1 L769.9 330.2 Q769.9 333.3 766.8 333.3 L740 333.3 Q734 333.3 734 339.3 L734 382.6 Q734 388.6 728 388.6 L670.9 388.6 Q664.9 388.6 664.9 394.6 L664.9 398.1 Q664.9 402.6 669.5 402.6 L674 402.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M736.4 188.4 L736.4 191.2 Q736.4 194 739.2 194 L956 194 Q962 194 962 200 L962 410.6 Q962 416.6 956 416.6 L746.9 416.6 Q740.9 416.6 740.9 422.6 L740.9 426.1 Q740.9 430.6 745.5 430.6 L750 430.6" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M883.9 410.5 L883.9 413.6 Q883.9 416.6 880.8 416.6 L743.8 416.6 Q737.8 416.6 737.8 422.6 L737.8 466.7 Q737.8 472.7 743.8 472.7 L962.7 472.7 Q968.7 472.7 968.7 478.7 L968.7 482.1 Q968.7 486.7 973.3 486.7 L977.8 486.7" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M921.9 438.5 L921.9 480.7 Q921.9 486.7 927.9 486.7 L977.8 486.7" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M845.9 215.8 L845.9 218.9 Q845.9 222 849 222 L1037.3 222 Q1043.3 222 1043.3 228 L1043.3 466.7 Q1043.3 472.7 1037.3 472.7 L974.7 472.7 Q968.7 472.7 968.7 478.7 L968.7 482.1 Q968.7 486.7 973.3 486.7 L977.8 486.7" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M807.9 549.8 L807.9 564 Q807.9 570 813.9 570 L826 570" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M736.4 188.4 L736.4 191.2 Q736.4 194 739.2 194 L1079 194 Q1085 194 1085 200 L1085 578 Q1085 584 1079 584 L860.9 584 Q854.9 584 854.9 590 L854.9 593.5 Q854.9 598 859.5 598 L864 598" class="t-dep" marker-end="url(#tl1-arr)"/><path d="M986.2 495.1 L986.2 497.9 Q986.2 500.7 989 500.7 L1047 500.7 Q1053 500.7 1053 506.7 L1053 607.9 Q1053 612 1048.9 612 L1048.9 612 Q1044.7 612 1044.7 616.1 L1044.7 621.5 Q1044.7 626 1049.3 626 L1053.8 626" class="t-dep" marker-end="url(#tl1-arr)"/></g><rect x="217.9" y="88.1" width="103.2" height="15.7" class="t-bar k0 st-done" rx="2.5"/><text x="326.9" y="99.8" class="t-side">Ada Okafor</text><rect x="293.9" y="116.1" width="331.2" height="15.7" class="t-bar k0 st-active" rx="2.5"/><rect x="293.9" y="128.6" width="231.9" height="3.1" class="t-prog"/><text x="631" y="127.9" class="t-side">Tomás Reyes</text><rect x="369.9" y="144.1" width="331.2" height="15.7" class="t-bar k0 st-active" rx="2.5"/><rect x="369.9" y="156.6" width="149" height="3.1" class="t-prog"/><text x="707" y="155.9" class="t-side">Mei Lin</text><path d="M736.4 171.5 L744.8 179.9 L736.4 188.4 L728 179.9 Z" class="t-ms k0"/><text x="750.7" y="183.9" class="t-side">Apr 9, 2027</text><rect x="750" y="200.1" width="103.2" height="15.7" class="t-bar k0 st-planned" rx="2.5"/><text x="859" y="211.9" class="t-side">Tomás Reyes</text><rect x="255.9" y="255.4" width="141.2" height="15.7" class="t-bar k1 st-done" rx="2.5"/><text x="402.9" y="267.2" class="t-side">Noor Haddad</text><rect x="369.9" y="283.4" width="217.2" height="15.7" class="t-bar k1 st-active" rx="2.5"/><rect x="369.9" y="296" width="195.5" height="3.1" class="t-prog"/><text x="593" y="295.2" class="t-side">Noor Haddad</text><rect x="598" y="311.5" width="179.2" height="15.7" class="t-bar k1 st-planned" rx="2.5"/><text x="783" y="323.2" class="t-side">Jonas Berg</text><rect x="446" y="366.8" width="217.2" height="15.7" class="t-bar k2 st-active" rx="2.5"/><rect x="446" y="379.3" width="108.6" height="3.1" class="t-prog"/><text x="669" y="378.5" class="t-side">Priya Nair</text><rect x="674" y="394.8" width="217.2" height="15.7" class="t-bar k2 st-planned" rx="2.5"/><text x="897" y="406.6" class="t-side">Priya Nair</text><rect x="750" y="422.8" width="179.2" height="15.7" class="t-bar k2 st-planned" rx="2.5"/><path d="M948.2 450.2 L956.6 458.7 L948.2 467.1 L939.8 458.7 Z" class="t-ms k2 st-at-risk"/><text x="962.5" y="462.6" class="t-side">May 18, 2027</text><path d="M986.2 478.3 L994.6 486.7 L986.2 495.1 L977.8 486.7 Z" class="t-ms k2"/><text x="1000.5" y="490.6" class="t-side">May 25, 2027</text><rect x="522" y="534.1" width="293.2" height="15.7" class="t-bar k3 st-at-risk" rx="2.5"/><rect x="522" y="546.7" width="58.6" height="3.1" class="t-prog"/><text x="821" y="545.9" class="t-side">Sam Whitfield</text><rect x="826" y="562.2" width="103.2" height="15.7" class="t-bar k3 st-planned" rx="2.5"/><rect x="864" y="590.2" width="103.2" height="15.7" class="t-bar k3 st-blocked" rx="2.5"/><rect x="864" y="590.2" width="103.2" height="15.7" class="t-hatchfill" fill="url(#tl1-hatch)" rx="2.5"/><text x="973.1" y="601.9" class="t-side">Sam Whitfield</text><path d="M1062.2 617.6 L1070.6 626 L1062.2 634.4 L1053.8 626 Z" class="t-ms k3"/><text x="1076.5" y="630" class="t-side">Jun 8, 2027</text><line x1="573.6" y1="49.4" x2="573.6" y2="645.2" class="t-today"/><rect x="504.4" y="651.7" width="138.4" height="21.5" class="t-today-tag" rx="2"/><text x="573.6" y="666.5" class="t-today-label" text-anchor="middle">Today · Mar 10, 2027</text></svg></div>
+<footer class="sheet-foot"><ul class="legend"><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-done"/></svg>Done</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-active"/></svg>In progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-planned"/></svg>Planned</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-at-risk"/></svg>At risk</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-blocked"/><defs><pattern id="tl1-lgh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.8" height="5" class="t-hatch"/></pattern></defs><rect x="1" y="2" width="22" height="8" fill="url(#tl1-lgh)"/></svg>Blocked</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0"/><rect x="1" y="8" width="14" height="2" class="t-prog"/></svg>Progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 0.5L17.5 6L12 11.5L6.5 6Z" class="t-ms k0"/></svg>Milestone</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 3H10Q12 3 12 5V9H20" class="t-dep"/><path d="M19 6L23 9L19 12Z" class="t-arrowhead"/></svg>Depends on</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><line x1="12" y1="0" x2="12" y2="12" class="t-today"/></svg>Today</li></ul><p class="ft-note" dir="auto">Fictional example. Dates are targets, not promises.</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

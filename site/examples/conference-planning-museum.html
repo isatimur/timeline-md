@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Design Summit 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-museum{--ink:#efe7d3;--muted:#9fb0a2;--plot:#14221e;--band:#182a25;--grid:#1f3330;--grid-major:#35504a;--axis-bg:#14221e;--axis-tick:#2f4741;--axis-rule:#c9a75c;--axis-ink:#c9a75c;--axis-muted:#9fb0a2;
+  --lanehead:#1a2c27;--lane-ink:#c9a75c;--rowline:#1b2d28;--risk:#e07a5f;--prog:#efe7d3;--dep:#7d948a;--today:#c9a75c;--on-today:#14221e;--on-bar:#14221e;--rail:#1d302b;--stem:#5d756d;
+  --c0:#c9a75c;--c1:#6fb3a0;--c2:#d39280;--c3:#e6dcc1;--c4:#8ea9cc;--c5:#d9a441;--c6:#a3b886;--c7:#b98bab;
+  --chart-font:"Jost","Futura","Avenir Next",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;
+  background:#14221e;color:#efe7d3;font-family:"Cormorant Garamond","Garamond","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;
+  padding:calc(var(--k)*11mm) calc(var(--k)*13mm) calc(var(--k)*8mm);box-shadow:inset 0 0 0 calc(var(--k)*4mm) #14221e,inset 0 0 0 calc(var(--k)*4.3mm) #3d5750}
+.theme-museum .sheet-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(var(--k)*4.5mm)}
+.theme-museum .hd-mark{order:2;width:calc(var(--k)*70mm);height:calc(var(--k)*2.6mm);margin:.5em 0 .35em;background:linear-gradient(#c9a75c,#c9a75c) center/100% .25mm no-repeat}
+.theme-museum .hd-mark::after{content:"";display:block;width:calc(var(--k)*2.4mm);height:calc(var(--k)*2.4mm);margin:auto;background:#14221e;border:.3mm solid #c9a75c;transform:rotate(45deg)}
+.theme-museum .hd-text{order:1}
+.theme-museum .hd-title{font-size:2.9em;font-weight:500;font-style:italic;line-height:1;letter-spacing:.005em}
+.theme-museum .hd-sub{font-family:"Jost",Arial,sans-serif;font-size:.74em;letter-spacing:.32em;text-transform:uppercase;color:#9fb0a2;margin-top:.75em}
+.theme-museum .hd-meta{order:3;font-family:"Jost",Arial,sans-serif;font-size:.76em;letter-spacing:.38em;text-transform:uppercase;color:#c9a75c}
+.theme-museum .sheet-foot{margin-top:calc(var(--k)*2.5mm);font-family:"Jost",Arial,sans-serif;font-size:.7em;letter-spacing:.08em;color:#9fb0a2;justify-content:center;text-align:center}
+.theme-museum .ft-note{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3em;letter-spacing:0}
+.theme-museum .chart .t-axis-major{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:600}
+.theme-museum .chart .t-axis-minor{letter-spacing:.12em;font-size:10.5px}
+.theme-museum .chart .t-lane-label{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:15px}
+.theme-museum .chart .t-above{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:600}
+.theme-museum .chart .t-flag-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600}
+.theme-museum .chart .t-flag-sub,.theme-museum .chart .t-above-sub{letter-spacing:.06em}
+.theme-museum .chart .t-ms{stroke:#14221e}
+.theme-museum .ev{grid-template-columns:4.2em 1fr;gap:0 1.5em;padding-bottom:1.2em}
+.theme-museum .ev::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:4.95em;width:.25mm;background:#4d6a61}
+.theme-museum .ev::after{content:"";position:absolute;top:.62em;inset-inline-start:calc(4.95em - .27em);width:.55em;height:.55em;background:var(--ev,#c9a75c);transform:rotate(45deg);outline:.25em solid #14221e}
+.theme-museum .ev-year{font-size:2.2em;font-weight:400;line-height:.9;color:#c9a75c;font-variant-numeric:oldstyle-nums}
+.theme-museum .ev-year span{display:block}
+.theme-museum .ev-same .ev-year span{opacity:.3}
+.theme-museum .ev-lane{font-family:"Jost",Arial,sans-serif;font-size:.62em;letter-spacing:.24em;text-transform:uppercase;color:#9fb0a2;margin-bottom:.15em}
+.theme-museum .ev-title{font-size:1.32em;font-weight:600;line-height:1.08}
+.theme-museum .ev-when{font-family:"Jost",Arial,sans-serif;font-size:.68em;letter-spacing:.06em;color:#c9a75c;margin-top:.3em}
+.theme-museum .ev-notes{font-size:1em;line-height:1.32;margin-top:.3em;color:#d9d1bd}
+.theme-museum .board{gap:calc(var(--k)*7mm)}
+.theme-museum .col-head{flex-direction:column;align-items:center;gap:.1em;padding-bottom:.8em;margin-bottom:.4em;border-bottom:.25mm solid #c9a75c;font-weight:500;font-style:italic;font-size:1.8em;line-height:1}
+.theme-museum .col-n{font-family:"Jost",Arial,sans-serif;font-style:normal;font-size:.36em;letter-spacing:.3em;color:#c9a75c}
+.theme-museum .col-count{margin:0;font-family:"Jost",Arial,sans-serif;font-style:normal;font-size:.34em;letter-spacing:.2em;color:#9fb0a2}
+.theme-museum .cards{gap:.9em}
+.theme-museum .bc{padding:.2em 0 .8em;border-bottom:.25mm solid #2f4741}
+.theme-museum .bc-chips{font-family:"Jost",Arial,sans-serif;font-size:.6em;letter-spacing:.22em;text-transform:uppercase;color:#9fb0a2;gap:.3em 1em}
+.theme-museum .bc-lane{color:var(--ev,#c9a75c)}
+.theme-museum .bc-title{font-size:1.3em;font-weight:600;line-height:1.08;margin-top:.15em}
+.theme-museum .bc-when{font-family:"Jost",Arial,sans-serif;font-size:.68em;letter-spacing:.06em;color:#c9a75c;margin-top:.3em}
+.theme-museum .bc-prog{background:#24382f;margin-top:.5em;height:.2em}
+.theme-museum .bc-prog span{background:#c9a75c}
+.theme-museum .bc-notes{font-size:1em;line-height:1.3;margin-top:.3em;color:#d9d1bd}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-museum layout-board" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">Northgate Design Summit 2027</h1><p class="hd-sub" dir="auto">Two days, one hall, a lot of chairs to book</p></div><p class="hd-meta" dir="auto">Today · Feb 15, 2027</p></header>
+<div class="sheet-body"><div class="board" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">
+<section class="col col-now">
+<h2 class="col-head"><span class="col-n">01</span><span class="col-name" dir="auto">Now</span><span class="col-count">3</span></h2>
+<ol class="cards"><li class="bc k0">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Programme</span><span class="bc-status st-active">In progress</span></p><h3 class="bc-title" dir="auto">Call for talks</h3>
+<p class="bc-when" dir="auto">Jan 11 – Feb 26, 2027 · <span class="bc-owner">Rosa Lindqvist</span></p>
+<p class="bc-prog" aria-label="60% done"><span style="width:60%"></span></p>
+</li>
+<li class="bc k2">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Partners</span><span class="bc-status st-active">In progress</span></p><h3 class="bc-title" dir="auto">Partner pack</h3>
+<p class="bc-when" dir="auto">Jan 25 – Feb 19, 2027 · <span class="bc-owner">Dev Malhotra</span></p>
+<p class="bc-prog" aria-label="80% done"><span style="width:80%"></span></p>
+</li>
+<li class="bc k1">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Venue</span><span class="bc-status st-active">In progress</span></p><h3 class="bc-title" dir="auto">Catering quotes</h3>
+<p class="bc-when" dir="auto">Feb 8 – Mar 5, 2027 · <span class="bc-owner">Ben Adeyemi</span></p>
+
+</li></ol>
+</section>
+<section class="col col-next">
+<h2 class="col-head"><span class="col-n">02</span><span class="col-name" dir="auto">Next</span><span class="col-count">6</span></h2>
+<ol class="cards"><li class="bc k3 bc-ms">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Comms</span><span class="bc-status st-at-risk">At risk</span></p><h3 class="bc-title" dir="auto">Ticket page live</h3>
+<p class="bc-when" dir="auto">Feb 22, 2027 · <span class="bc-owner">Yuki Sato</span></p>
+<p class="bc-notes" dir="auto">Waiting on the payment provider.</p>
+</li>
+<li class="bc k0">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Programme</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Pick the talks</h3>
+<p class="bc-when" dir="auto">Mar 1 – 19, 2027 · <span class="bc-owner">Rosa Lindqvist</span></p>
+
+</li>
+<li class="bc k2">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Partners</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Partner calls</h3>
+<p class="bc-when" dir="auto">Mar 1 – Apr 9, 2027 · <span class="bc-owner">Dev Malhotra</span></p>
+
+</li>
+<li class="bc k0">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Programme</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Speaker travel</h3>
+<p class="bc-when" dir="auto">Apr 5 – May 14, 2027</p>
+
+</li>
+<li class="bc k3 bc-ms">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Comms</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Schedule announced</h3>
+<p class="bc-when" dir="auto">Apr 12, 2027</p>
+
+</li>
+<li class="bc k1 bc-ms">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Venue</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Accessibility walk-through</h3>
+<p class="bc-when" dir="auto">Apr 21, 2027</p>
+<p class="bc-notes" dir="auto">Step-free routes, quiet room, captions.</p>
+</li></ol>
+</section>
+<section class="col col-later">
+<h2 class="col-head"><span class="col-n">03</span><span class="col-name" dir="auto">Later</span><span class="col-count">3</span></h2>
+<ol class="cards"><li class="bc k1">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Venue</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Volunteer crew</h3>
+<p class="bc-when" dir="auto">Jun 1 – Aug 27, 2027</p>
+
+</li>
+<li class="bc k3">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Comms</span><span class="bc-status st-planned">Planned</span></p><h3 class="bc-title" dir="auto">Badges and signage</h3>
+<p class="bc-when" dir="auto">Aug 2 – Sep 3, 2027</p>
+
+</li>
+<li class="bc k0">
+<p class="bc-chips"><span class="bc-lane" dir="auto">Programme</span></p><h3 class="bc-title" dir="auto">Summit days</h3>
+<p class="bc-when" dir="auto">Sep 16 – 17, 2027</p>
+
+</li></ol>
+</section>
+</div></div>
+<footer class="sheet-foot"><ul class="legend"><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-active"/></svg>In progress</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-planned"/></svg>Planned</li><li><svg class="chart" viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" class="t-bar k0 st-at-risk"/></svg>At risk</li><li class="lg-done">Done: 1</li></ul><p class="ft-note" dir="auto">Fictional event. Questions: hello@example.com</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

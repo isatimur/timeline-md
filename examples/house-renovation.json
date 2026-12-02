@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "Kitchen and bathroom makeover",
+  "subtitle": "14 Linden Row · spring 2027",
+  "layout": "gantt",
+  "theme": "startup",
+  "paper": "a4",
+  "today": "2027-03-24",
+  "scale": "week",
+  "range": { "start": "2027-03-01", "end": "2027-05-23" },
+  "lanes": [
+    { "id": "admin", "label": "Plans and permits" },
+    { "id": "strip", "label": "Strip out" },
+    { "id": "build", "label": "Build" },
+    { "id": "finish", "label": "Finishes" }
+  ],
+  "items": [
+    { "id": "plans", "title": "Final drawings", "lane": "admin", "start": "2027-03-01", "end": "2027-03-10", "status": "done", "owner": "Studio Ferro" },
+    { "id": "permit", "title": "Building notice", "lane": "admin", "start": "2027-03-08", "end": "2027-03-19", "status": "done", "depends_on": ["plans"] },
+    { "id": "order", "title": "Order kitchen units", "lane": "admin", "date": "2027-03-12", "status": "done", "depends_on": ["plans"] },
+    { "id": "rip-kitchen", "title": "Kitchen strip out", "lane": "strip", "start": "2027-03-22", "end": "2027-03-26", "status": "active", "progress": 60, "owner": "Marta", "depends_on": ["permit"] },
+    { "id": "rip-bath", "title": "Bathroom strip out", "lane": "strip", "start": "2027-03-29", "end": "2027-04-02", "status": "planned", "owner": "Marta", "depends_on": ["rip-kitchen"] },
+    { "id": "plumb", "title": "First fix plumbing", "lane": "build", "start": "2027-03-29", "end": "2027-04-09", "status": "planned", "owner": "Priya", "depends_on": ["rip-kitchen"] },
+    { "id": "wire", "title": "First fix electrics", "lane": "build", "start": "2027-04-05", "end": "2027-04-14", "status": "planned", "owner": "Kofi", "depends_on": ["rip-kitchen"] },
+    { "id": "plaster", "title": "Plaster and dry", "lane": "build", "start": "2027-04-15", "end": "2027-04-27", "status": "planned", "depends_on": ["plumb", "wire"] },
+    { "id": "units", "title": "Fit kitchen", "lane": "finish", "start": "2027-04-28", "end": "2027-05-07", "status": "planned", "owner": "Marta", "depends_on": ["plaster", "order"] },
+    { "id": "tiles", "title": "Bathroom tiling", "lane": "finish", "start": "2027-04-28", "end": "2027-05-12", "status": "at-risk", "notes": "Tiles on back order.", "depends_on": ["plaster"] },
+    { "id": "paint", "title": "Paint", "lane": "finish", "start": "2027-05-10", "end": "2027-05-18", "status": "planned", "depends_on": ["units"] },
+    { "id": "done", "title": "Party in the new kitchen", "lane": "finish", "date": "2027-05-21", "depends_on": ["paint", "tiles"] }
+  ],
+  "footer": "Fictional example. Ring Marta on 07700 900123 before any change."
+}

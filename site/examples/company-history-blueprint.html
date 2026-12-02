@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden &amp; Rowe, 1987–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dcdcd8;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+body.web{display:block;padding:0;background:var(--page-bg,#fff)}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.sheet-head{flex:none;position:relative}
+.sheet-body{flex:1 1 auto;min-height:0;position:relative;font-size:calc(var(--scale,1) * 1em)}
+.sheet-body>.chart{display:block;width:100%;height:100%}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.4em 2em;align-items:center;justify-content:space-between}
+.sheet-web{width:auto;height:auto;max-width:1480px;margin:0 auto;box-shadow:none;--k:1.05;min-height:100vh}
+.sheet-web .sheet-body{flex:none}
+.sheet-web .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sheet-web .chart-scroll>.chart{display:block;width:100%;height:auto}
+.sheet-web .chart-gantt{min-width:880px}
+.sheet-web .chart-strip{min-width:760px}
+@media (max-width:640px){.sheet-web{--k:.78}}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1.3em;list-style:none;align-items:center}
+.legend li{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.legend svg{width:2.2em;height:1.1em;flex:none;overflow:visible}
+.chart text{font-family:var(--chart-font);fill:var(--ink)}
+.chart .t-plot{fill:var(--plot)}
+.chart .t-band{fill:var(--band)}
+.chart .t-lanesep{stroke:var(--grid-major);stroke-width:1}
+.chart .t-grid{stroke:var(--grid);stroke-width:1}
+.chart .t-grid-major{stroke:var(--grid-major);stroke-width:1.2}
+.chart .t-axis{fill:var(--axis-bg)}
+.chart .t-axis-tick{stroke:var(--axis-tick);stroke-width:1}
+.chart .t-axis-rule{stroke:var(--axis-rule);stroke-width:1.5}
+.chart .t-axis-major{font-size:13px;font-weight:700;fill:var(--axis-ink)}
+.chart .t-axis-minor{font-size:11.5px;fill:var(--axis-muted)}
+.chart .t-lanehead{fill:var(--lanehead)}
+.chart .t-lane-label{font-size:13px;font-weight:700;fill:var(--lane-ink)}
+.chart .t-row-label{font-size:12.5px;fill:var(--ink)}
+.chart .t-rowline{stroke:var(--rowline);stroke-width:1}
+.chart .t-colrule{stroke:var(--axis-rule);stroke-width:1}
+.chart .t-bar,.chart .t-phase{stroke-width:1.2}
+.chart .t-lanebar{stroke:none}
+.chart .k0{fill:var(--c0);stroke:var(--c0)}
+.chart .k1{fill:var(--c1);stroke:var(--c1)}
+.chart .k2{fill:var(--c2);stroke:var(--c2)}
+.chart .k3{fill:var(--c3);stroke:var(--c3)}
+.chart .k4{fill:var(--c4);stroke:var(--c4)}
+.chart .k5{fill:var(--c5);stroke:var(--c5)}
+.chart .k6{fill:var(--c6);stroke:var(--c6)}
+.chart .k7{fill:var(--c7);stroke:var(--c7)}
+.chart .st-planned{fill-opacity:.24}
+.chart .st-done{fill-opacity:.5;stroke-opacity:.5}
+.chart .st-at-risk{stroke:var(--risk);stroke-width:2.6}
+.chart .st-blocked{fill-opacity:.2;stroke:var(--risk);stroke-width:1.6}
+.chart .t-hatch{fill:var(--risk);opacity:.5}
+.chart .t-prog{fill:var(--prog)}
+.chart .t-ms{stroke:var(--plot);stroke-width:2}
+.chart .t-ms.st-planned{fill-opacity:1;fill:var(--plot);stroke-width:2.4}
+.chart .t-ms.st-planned.k0{stroke:var(--c0)}.chart .t-ms.st-planned.k1{stroke:var(--c1)}.chart .t-ms.st-planned.k2{stroke:var(--c2)}.chart .t-ms.st-planned.k3{stroke:var(--c3)}
+.chart .t-ms.st-planned.k4{stroke:var(--c4)}.chart .t-ms.st-planned.k5{stroke:var(--c5)}.chart .t-ms.st-planned.k6{stroke:var(--c6)}.chart .t-ms.st-planned.k7{stroke:var(--c7)}
+.chart .t-dep{fill:none;stroke:var(--dep);stroke-width:1.4}
+.chart .t-arrowhead{fill:var(--dep)}
+.chart .t-today{stroke:var(--today);stroke-width:2}
+.chart .t-today-tag{fill:var(--today)}
+.chart .t-today-label{fill:var(--on-today);font-size:11.5px;font-weight:700}
+.chart .t-in{fill:var(--on-bar);font-size:11.5px;font-weight:600}
+.chart .t-in.light{fill:var(--ink)}
+.chart .t-out,.chart .t-side,.chart .t-above,.chart .t-above-sub,.chart .t-flag-title,.chart .t-flag-sub{paint-order:stroke;stroke:var(--halo,var(--plot));stroke-width:3.5px;stroke-linejoin:round}
+.chart .t-out{font-size:11.5px;fill:var(--ink)}
+.chart .t-side{font-size:10.9px;fill:var(--muted)}
+.chart .t-above{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chart .t-above-sub{font-size:10.6px;fill:var(--muted)}
+.chart .t-rail{fill:var(--rail)}
+.chart .t-stem{stroke:var(--stem);stroke-width:1}
+.chart .t-flagbar{stroke-width:2.4}
+.chart .t-dot{stroke:var(--plot);stroke-width:2}
+.chart .t-flag-title{font-size:14.5px;font-weight:700;fill:var(--ink)}
+.chart .t-flag-sub{font-size:11.5px;fill:var(--muted)}
+.hist{list-style:none;height:100%;columns:var(--cols,3);column-gap:2.4em;column-fill:balance}
+.sheet-web .hist{height:auto;columns:auto;column-width:21em}
+.ev{break-inside:avoid;position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:0 1.1em;padding:0 0 1.1em}
+.ev-year{text-align:end}
+.ev-same .ev-year span{opacity:.35}
+.ev-year .ev-month{opacity:1 !important;font-size:.62em;letter-spacing:.02em;line-height:1.5}
+.ev-year small{display:block;font-size:.52em;line-height:1.2;white-space:nowrap}
+.ev-body{min-width:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4em;height:100%}
+.sheet-web .board{height:auto}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr}}
+.col{min-width:0;display:flex;flex-direction:column}
+.col-head{display:flex;align-items:baseline;gap:.6em}
+.col-count{margin-inline-start:auto}
+.cards{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.cards-multi{display:block;columns:var(--cc);column-gap:1.1em}
+.cards-multi>.bc{margin-bottom:.8em}
+@media (min-width:761px){.sheet-web .board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:760px){.sheet-web .board{grid-template-columns:1fr !important}}
+.sheet-web .cards-multi{columns:1}
+.bc{break-inside:avoid;position:relative}
+.bc-chips{display:flex;flex-wrap:wrap;gap:.35em}
+.bc-prog{height:.32em;border-radius:1em;overflow:hidden}
+.bc-prog span{display:block;height:100%}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-blueprint{--ink:#eaf2ff;--muted:#a9c4ea;--plot:rgba(15,63,124,.72);--halo:#0f3f7c;--band:rgba(255,255,255,.035);--grid:rgba(234,242,255,.09);--grid-major:rgba(234,242,255,.32);--axis-bg:rgba(8,40,84,.65);--axis-tick:rgba(234,242,255,.28);--axis-rule:#eaf2ff;--axis-ink:#eaf2ff;--axis-muted:#a9c4ea;
+  --lanehead:rgba(234,242,255,.08);--lane-ink:#8fd3ff;--rowline:rgba(234,242,255,.07);--risk:#ff9e7a;--prog:rgba(234,242,255,.85);--dep:#8fd3ff;--today:#ffd166;--on-today:#0f3f7c;--on-bar:#eaf2ff;--rail:rgba(234,242,255,.06);--stem:rgba(234,242,255,.55);
+  --c0:#ffffff;--c1:#8fd3ff;--c2:#ffd166;--c3:#9be8c8;--c4:#ff9e9e;--c5:#c8bcff;--c6:#ffe7a3;--c7:#9fbde6;
+  --chart-font:"IBM Plex Mono",ui-monospace,Menlo,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",monospace;
+  background-color:#0f3f7c;
+  background-image:linear-gradient(rgba(234,242,255,.16) .25mm,transparent .25mm),linear-gradient(90deg,rgba(234,242,255,.16) .25mm,transparent .25mm),linear-gradient(rgba(234,242,255,.06) .2mm,transparent .2mm),linear-gradient(90deg,rgba(234,242,255,.06) .2mm,transparent .2mm);
+  background-size:calc(var(--k)*25mm) calc(var(--k)*25mm),calc(var(--k)*25mm) calc(var(--k)*25mm),calc(var(--k)*5mm) calc(var(--k)*5mm),calc(var(--k)*5mm) calc(var(--k)*5mm);
+  color:#eaf2ff;font-family:var(--chart-font);padding:calc(var(--k)*11mm) calc(var(--k)*12mm) calc(var(--k)*8mm);
+  outline:.5mm solid #eaf2ff;outline-offset:calc(var(--k)*-5mm)}
+.theme-blueprint .sheet-head{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;border:.45mm solid #eaf2ff;margin-bottom:calc(var(--k)*4mm);background:rgba(8,40,84,.55)}
+.theme-blueprint .hd-mark{width:calc(var(--k)*14mm);border-inline-end:.45mm solid #eaf2ff;background:repeating-linear-gradient(135deg,transparent 0 1.6mm,rgba(234,242,255,.45) 1.6mm 1.85mm)}
+.theme-blueprint .hd-text{padding:.55em .9em .6em}
+.theme-blueprint .hd-title{font-family:"Barlow Condensed","Arial Narrow",Arial,"Noto Sans Arabic",sans-serif;font-weight:700;font-size:2.35em;line-height:1;text-transform:uppercase;letter-spacing:.03em}
+.theme-blueprint .hd-sub{font-size:.8em;color:#a9c4ea;margin-top:.35em}
+.theme-blueprint .hd-meta{display:flex;align-items:center;padding:0 1.1em;border-inline-start:.45mm solid #eaf2ff;font-size:.8em;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#8fd3ff;white-space:nowrap}
+.theme-blueprint .sheet-foot{margin-top:calc(var(--k)*2.4mm);padding-top:calc(var(--k)*1.8mm);border-top:.3mm dashed rgba(234,242,255,.6);font-size:.72em;color:#a9c4ea}
+.theme-blueprint .chart .t-bar,.theme-blueprint .chart .t-phase{fill-opacity:.16;stroke-width:1.6}
+.theme-blueprint .chart .t-bar.st-done,.theme-blueprint .chart .t-phase.st-done{fill-opacity:.55;stroke-opacity:1}
+.theme-blueprint .chart .t-bar.st-planned{fill-opacity:0;stroke-dasharray:4 3}
+.theme-blueprint .chart .t-ms{stroke:#0f3f7c;fill-opacity:1}
+.theme-blueprint .chart .t-out,.theme-blueprint .chart .t-side,.theme-blueprint .chart .t-flag-title,.theme-blueprint .chart .t-flag-sub{stroke:var(--halo)}
+.theme-blueprint .chart .t-axis-major,.theme-blueprint .chart .t-lane-label{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.theme-blueprint .chart .t-dep{stroke-dasharray:5 3}
+.theme-blueprint .chart .t-today{stroke-dasharray:2 3}
+.theme-blueprint .chart .t-flag-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+.theme-blueprint .ev{grid-template-columns:4.6em 1fr}
+.theme-blueprint .ev::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:5.15em;border-inline-start:.3mm dashed rgba(234,242,255,.6)}
+.theme-blueprint .ev::after{content:"";position:absolute;top:.45em;inset-inline-start:calc(5.15em - .35em);width:.6em;height:.6em;border:.35mm solid #eaf2ff;border-radius:50%;background:#0f3f7c}
+.theme-blueprint .ev-year{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.55em;line-height:1;color:#8fd3ff}
+.theme-blueprint .ev-body{padding-inline-start:.9em}
+.theme-blueprint .ev-lane{font-size:.64em;text-transform:uppercase;letter-spacing:.1em;color:#a9c4ea}
+.theme-blueprint .ev-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:1.22em;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.theme-blueprint .ev-when{font-size:.7em;color:#8fd3ff;margin-top:.25em}
+.theme-blueprint .ev-notes{font-size:.78em;line-height:1.42;margin-top:.35em;color:#d6e4fa}
+.theme-blueprint .board{gap:calc(var(--k)*5mm)}
+.theme-blueprint .col{border:.4mm solid #eaf2ff;background:rgba(8,40,84,.45)}
+.theme-blueprint .col-head{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.35em;font-weight:700;padding:.45em .7em;border-bottom:.4mm solid #eaf2ff}
+.theme-blueprint .col-n{font-family:"IBM Plex Mono",monospace;font-size:.6em;color:#8fd3ff}
+.theme-blueprint .col-count{font-family:"IBM Plex Mono",monospace;font-size:.6em;color:#a9c4ea}
+.theme-blueprint .cards{padding:.7em;gap:.7em}
+.theme-blueprint .bc{border:.3mm dashed rgba(234,242,255,.65);padding:.55em .7em .65em;border-inline-start:1.1mm solid var(--ev,var(--cc))}
+.theme-blueprint .bc.k0{--cc:#ffffff}.theme-blueprint .bc.k1{--cc:#8fd3ff}.theme-blueprint .bc.k2{--cc:#ffd166}.theme-blueprint .bc.k3{--cc:#9be8c8}.theme-blueprint .bc.k4{--cc:#ff9e9e}.theme-blueprint .bc.k5{--cc:#c8bcff}.theme-blueprint .bc.k6{--cc:#ffe7a3}.theme-blueprint .bc.k7{--cc:#9fbde6}
+.theme-blueprint .bc-chips{font-size:.62em;text-transform:uppercase;letter-spacing:.08em;color:#a9c4ea;margin-bottom:.3em;gap:.3em .9em}
+.theme-blueprint .bc-status.st-at-risk,.theme-blueprint .bc-status.st-blocked{color:#ff9e7a}
+.theme-blueprint .bc-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:1.2em;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.theme-blueprint .bc-when{font-size:.7em;color:#8fd3ff;margin-top:.3em}
+.theme-blueprint .bc-prog{border:.25mm solid #eaf2ff;border-radius:0;margin-top:.5em;height:.45em}
+.theme-blueprint .bc-prog span{background:repeating-linear-gradient(135deg,#eaf2ff 0 .5mm,transparent .5mm 1.2mm)}
+.theme-blueprint .bc-notes{font-size:.76em;line-height:1.4;margin-top:.35em;color:#d6e4fa}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-blueprint layout-history" style="--w:297mm;--h:210mm;--k:1.0000;--cols:3">
+<header class="sheet-head"><div class="hd-mark" aria-hidden="true"></div><div class="hd-text"><h1 class="hd-title" dir="auto">Halden &amp; Rowe, 1987–2026</h1><p class="hd-sub" dir="auto">A small instrument maker, from a garden shed to a harbour workshop</p></div><p class="hd-meta" dir="auto">1987–2026</p></header>
+<div class="sheet-body"><ol class="hist">
+<li class="ev k0 ev-ms">
+<p class="ev-year"><span>1987</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">Two friends, one shed</h3>
+<p class="ev-notes" dir="auto">Elsa Halden and Martin Rowe repair ship barometers in a garden shed.</p>
+</div>
+</li>
+<li class="ev k1 ev-ms">
+<p class="ev-year"><span>1989</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Instruments</p><h3 class="ev-title" dir="auto">The first own barometer</h3>
+<p class="ev-when" dir="auto">Jun 1989</p><p class="ev-notes" dir="auto">A brass aneroid with a hand-cut dial. Twelve are made that summer.</p>
+</div>
+</li>
+<li class="ev k2 ev-ms">
+<p class="ev-year"><span>1992</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Workshops</p><h3 class="ev-title" dir="auto">Move to Quay Lane</h3>
+<p class="ev-when" dir="auto">Mar 1992</p><p class="ev-notes" dir="auto">A rented loft above a sail maker. Room for a lathe and two benches.</p>
+</div>
+</li>
+<li class="ev k1">
+<p class="ev-year"><span>1994</span><small>–2001</small></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Instruments</p><h3 class="ev-title" dir="auto">Tide clocks</h3>
+<p class="ev-notes" dir="auto">The tide clock range keeps the lights on through the lean years.</p>
+</div>
+</li>
+<li class="ev k0 ev-ms">
+<p class="ev-year"><span>1996</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">First apprentice</h3>
+<p class="ev-when" dir="auto">Sep 1996</p><p class="ev-notes" dir="auto">Joan Achterberg joins from the technical college.</p>
+</div>
+</li>
+<li class="ev k1 ev-ms">
+<p class="ev-year"><span>2003</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Instruments</p><h3 class="ev-title" dir="auto">The storm-glass revival</h3>
+<p class="ev-when" dir="auto">Nov 2003</p><p class="ev-notes" dir="auto">An old design, made again with modern seals.</p>
+</div>
+</li>
+<li class="ev k2 ev-ms">
+<p class="ev-year"><span>2006</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Workshops</p><h3 class="ev-title" dir="auto">Workshop fire</h3>
+<p class="ev-when" dir="auto">Feb 2006</p><p class="ev-notes" dir="auto">No one is hurt. The team works from a neighbour&#39;s garage for five months.</p>
+</div>
+</li>
+<li class="ev k2 ev-ms">
+<p class="ev-year"><span>2007</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Workshops</p><h3 class="ev-title" dir="auto">Harbour workshop opens</h3>
+<p class="ev-when" dir="auto">Jul 2007</p><p class="ev-notes" dir="auto">A former net store, rebuilt with a public window onto the benches.</p>
+</div>
+</li>
+<li class="ev k0">
+<p class="ev-year"><span>2010</span><small>–2018</small></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">Repair service for museums</h3>
+<p class="ev-notes" dir="auto">Restoring instruments for maritime collections across the coast.</p>
+</div>
+</li>
+<li class="ev k0 ev-ms">
+<p class="ev-year"><span>2014</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">Martin Rowe retires</h3>
+<p class="ev-when" dir="auto">Dec 2014</p><p class="ev-notes" dir="auto">He keeps a key and still comes in on Fridays.</p>
+</div>
+</li>
+<li class="ev k1 ev-ms">
+<p class="ev-year"><span>2016</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Instruments</p><h3 class="ev-title" dir="auto">The Meridian deck clock</h3>
+<p class="ev-when" dir="auto">May 2016</p><p class="ev-notes" dir="auto">The first design drawn by the apprentices.</p>
+</div>
+</li>
+<li class="ev k0 ev-ms">
+<p class="ev-year"><span>2019</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">Owned by the workshop</h3>
+<p class="ev-when" dir="auto">Apr 2019</p><p class="ev-notes" dir="auto">The makers buy the firm and run it as a co-operative.</p>
+</div>
+</li>
+<li class="ev k2">
+<p class="ev-year"><span>2021</span><small>–2026</small></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">Workshops</p><h3 class="ev-title" dir="auto">Open bench Saturdays</h3>
+<p class="ev-notes" dir="auto">Anyone can bring a broken instrument and learn to fix it.</p>
+</div>
+</li>
+<li class="ev k0 ev-ms">
+<p class="ev-year"><span>2026</span></p>
+<div class="ev-body">
+<p class="ev-lane" dir="auto">The firm</p><h3 class="ev-title" dir="auto">Forty years of making</h3>
+<p class="ev-when" dir="auto">Jun 2026</p><p class="ev-notes" dir="auto">An exhibition in the harbour workshop, with the first shed barometer on loan.</p>
+</div>
+</li>
+</ol></div>
+<footer class="sheet-foot"><p class="ft-note" dir="auto">A fictional company. Every name and event is invented.</p></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var b=s.querySelector('.sheet-body');if(!b)return;var web=s.classList.contains('sheet-web');var svg=b.querySelector('svg.chart');if(svg){var vw=+svg.getAttribute('data-vbw'),vh=+svg.getAttribute('data-vbh');var r=svg.getBoundingClientRect();var sc=web?r.width/vw:Math.min(b.clientWidth/vw,b.clientHeight/vh);s.setAttribute('data-scale',String(Math.round(sc*100)/100));return;}if(web){s.setAttribute('data-scale','1');return;}var k=1;var set=function(v){s.style.setProperty('--scale',String(v));};set(1);var over=function(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1;};if(!over()){while(k<1.5){var t=Math.round((k+0.04)*100)/100;set(t);if(over()){set(k);break;}k=t;}}while(over()&&k>0.5){k=Math.round((k-0.03)*100)/100;set(k);}s.setAttribute('data-scale',String(k));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',fit);})();</script>
+</body>
+</html>

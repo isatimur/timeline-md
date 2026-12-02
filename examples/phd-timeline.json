@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "PhD plan: sand on the move",
+  "subtitle": "How storms reshape a shingle coast · four years, two field seasons",
+  "layout": "strip",
+  "theme": "blueprint",
+  "paper": "a4",
+  "today": "2027-02-01",
+  "range": { "start": "2025-10", "end": "2029-09" },
+  "lanes": [
+    { "id": "research", "label": "Research" },
+    { "id": "field", "label": "Fieldwork" },
+    { "id": "write", "label": "Writing" }
+  ],
+  "items": [
+    { "id": "lit", "title": "Literature review", "lane": "research", "start": "2025-10", "end": "2026-06", "status": "done" },
+    { "id": "field1", "title": "Field season 1", "lane": "field", "start": "2026-05", "end": "2026-09", "status": "done" },
+    { "id": "lab", "title": "Lab analysis", "lane": "research", "start": "2026-09", "end": "2027-06", "status": "active", "progress": 55 },
+    { "id": "field2", "title": "Field season 2", "lane": "field", "start": "2027-06", "end": "2027-09", "status": "planned" },
+    { "id": "model", "title": "Numerical modelling", "lane": "research", "start": "2027-07", "end": "2028-06", "status": "planned" },
+    { "id": "thesis", "title": "Writing up", "lane": "write", "start": "2028-06", "end": "2029-05", "status": "planned" },
+    { "id": "confirm", "title": "Confirmation review", "lane": "research", "date": "2026-07-15", "status": "done" },
+    { "id": "paper1", "title": "First paper submitted", "lane": "write", "date": "2027-11-30" },
+    { "id": "talk", "title": "Conference talk", "lane": "write", "date": "2028-04-20" },
+    { "id": "paper2", "title": "Second paper submitted", "lane": "write", "date": "2028-09-30" },
+    { "id": "submit", "title": "Thesis submitted", "lane": "write", "date": "2029-05-31" },
+    { "id": "viva", "title": "Viva", "lane": "write", "date": "2029-08-16" }
+  ],
+  "footer": "Fictional example. Supervisor meetings every second Tuesday."
+}

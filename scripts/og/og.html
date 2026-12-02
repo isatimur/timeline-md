@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background-color: #f4f5f1; color: #101216; font-family: "Geist", system-ui, sans-serif; position: relative;
+    background-image: linear-gradient(90deg, rgba(16,18,22,.06) 1px, transparent 1px); background-size: calc(1280px / 12) 100%;
+  }
+  .ruler { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 2px solid #101216; font: 500 14px/1 "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #545a63; background: #f4f5f1; }
+  .ruler span { padding: 14px 0 10px 10px; border-left: 1px solid #101216; }
+  .today { position: absolute; top: 0; bottom: 0; left: 600px; width: 3px; background: #ff4d1f; }
+  .today b { position: absolute; top: 58px; left: -36px; background: #ff4d1f; color: #fff; font: 600 13px/1 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 7px 9px; border-radius: 2px; }
+  .copy { position: absolute; left: 72px; top: 116px; width: 520px; display: flex; flex-direction: column; gap: 20px; }
+  .name { font: 600 24px/1 "Geist Mono", monospace; display: flex; align-items: center; gap: 12px; }
+  .mark { width: 30px; height: 30px; border-radius: 7px; background: #101216; position: relative; }
+  .mark::before { content: ""; position: absolute; left: 6px; top: 8px; width: 11px; height: 4px; background: #f4f5f1; box-shadow: 7px 7px 0 0 #f4f5f1; }
+  .mark::after { content: ""; position: absolute; left: 18px; top: 4px; width: 3px; height: 22px; background: #ff4d1f; }
+  h1 { font: 400 76px/.98 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; }
+  h1 em { color: #c22e08; }
+  p { font-size: 25px; line-height: 1.32; color: #2c3138; }
+  .tags { font: 500 17px/1 "Geist Mono", monospace; display: flex; gap: 12px; margin-top: 6px; }
+  .tags span { border: 1.5px solid #101216; padding: 8px 12px; border-radius: 999px; background: #f4f5f1; }
+  .sheet { position: absolute; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.1), 0 28px 60px rgba(0,0,0,.25); }
+  .back { width: 470px; right: -40px; top: 70px; transform: rotate(4deg); }
+  .front { width: 600px; right: 60px; top: 190px; transform: rotate(-2deg); }
+</style>
+</head>
+<body>
+  <div class="ruler"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+  <img class="sheet back" src="../../site/shots/company-history.jpg" alt="">
+  <img class="sheet front" src="../../site/shots/product-launch.jpg" alt="">
+  <div class="today"><b>Today</b></div>
+  <div class="copy">
+    <div class="name"><span class="mark"></span>timeline-md</div>
+    <h1>Plans and histories, <em>drawn to scale.</em></h1>
+    <p>Describe your plan, get a roadmap or timeline you can print, present or put on the wall.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+</body>
+</html>

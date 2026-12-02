@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/timeline-md.schema.json",
+  "title": "Lumen Notes 2.0 launch plan",
+  "subtitle": "Fernway Labs · from spec to public launch",
+  "layout": "gantt",
+  "theme": "swiss",
+  "paper": "a4",
+  "today": "2027-03-10",
+  "range": { "start": "2027-01", "end": "2027-06" },
+  "lanes": [
+    { "id": "product", "label": "Product and engineering" },
+    { "id": "design", "label": "Design" },
+    { "id": "growth", "label": "Marketing" },
+    { "id": "ops", "label": "Support and operations" }
+  ],
+  "items": [
+    { "id": "spec", "title": "Write the 2.0 spec", "lane": "product", "start": "2027-01-04", "end": "2027-01-22", "status": "done", "owner": "Ada Okafor" },
+    { "id": "sync", "title": "Sync engine rewrite", "lane": "product", "start": "2027-01-18", "end": "2027-03-19", "status": "active", "progress": 70, "owner": "Tomás Reyes", "depends_on": ["spec"] },
+    { "id": "editor", "title": "Block editor", "lane": "product", "start": "2027-02-01", "end": "2027-04-02", "status": "active", "progress": 45, "owner": "Mei Lin", "depends_on": ["spec"] },
+    { "id": "beta-build", "title": "Private beta build", "lane": "product", "date": "2027-04-09", "depends_on": ["sync", "editor"] },
+    { "id": "perf", "title": "Performance pass", "lane": "product", "start": "2027-04-12", "end": "2027-04-30", "status": "planned", "owner": "Tomás Reyes", "depends_on": ["beta-build"] },
+    { "id": "research", "title": "User interviews", "lane": "design", "start": "2027-01-11", "end": "2027-02-05", "status": "done", "owner": "Noor Haddad" },
+    { "id": "ui", "title": "New interface design", "lane": "design", "start": "2027-02-01", "end": "2027-03-12", "status": "active", "progress": 90, "owner": "Noor Haddad", "depends_on": ["research"] },
+    { "id": "visuals", "title": "Launch visuals", "lane": "design", "start": "2027-03-15", "end": "2027-04-16", "status": "planned", "owner": "Jonas Berg", "depends_on": ["ui"] },
+    { "id": "story", "title": "Launch story and messaging", "lane": "growth", "start": "2027-02-15", "end": "2027-03-26", "status": "active", "progress": 50, "owner": "Priya Nair" },
+    { "id": "site", "title": "Launch website", "lane": "growth", "start": "2027-03-29", "end": "2027-05-07", "status": "planned", "owner": "Priya Nair", "depends_on": ["story", "visuals"] },
+    { "id": "beta", "title": "Private beta", "lane": "growth", "start": "2027-04-12", "end": "2027-05-14", "status": "planned", "depends_on": ["beta-build"] },
+    { "id": "press", "title": "Press preview", "lane": "growth", "date": "2027-05-18", "status": "at-risk" },
+    { "id": "launch", "title": "Public launch", "lane": "growth", "date": "2027-05-25", "depends_on": ["site", "beta", "perf"], "notes": "Launch day. Everyone on support for the first 48 hours." },
+    { "id": "docs", "title": "Help centre rewrite", "lane": "ops", "start": "2027-03-01", "end": "2027-04-23", "status": "at-risk", "progress": 20, "owner": "Sam Whitfield" },
+    { "id": "training", "title": "Support team training", "lane": "ops", "start": "2027-04-26", "end": "2027-05-14", "status": "planned", "depends_on": ["docs"] },
+    { "id": "migrate", "title": "Move 1.x accounts", "lane": "ops", "start": "2027-05-03", "end": "2027-05-21", "status": "blocked", "owner": "Sam Whitfield", "depends_on": ["beta-build"] },
+    { "id": "review", "title": "Launch review", "lane": "ops", "date": "2027-06-08", "depends_on": ["launch"] }
+  ],
+  "footer": "Fictional example. Dates are targets, not promises."
+}

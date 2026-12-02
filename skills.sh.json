@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Timeline",
+      "description": "Describe your plan, get a roadmap or timeline you can print, present or put on the wall.",
+      "skills": ["timeline-md"]
+    }
+  ]
+}
