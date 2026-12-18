@@ -119,3 +119,15 @@ Tell the user the output path, the layout, the theme and the paper, and any warn
 - **The today line is gone.** Today is outside the range. Set `today`, or pass `--today 2027-03-10`.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
+
+## Related skills
+
+When the job grows past timeline-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/timeline-md.
+
+- `proposal-md`, when the plan goes into a client proposal: `/plugin install proposal-md@artifacts`
+- `calendar-md`, when the dates need a calendar: `/plugin install calendar-md@artifacts`
+- `changelog-md`, when the history is a software changelog: `/plugin install changelog-md@artifacts`
+
+From other collections:
+
+- `archify` from tt-a1i/archify, when the plan is a workflow or system diagram: `npx skills add tt-a1i/archify --skill archify`
